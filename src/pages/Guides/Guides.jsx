@@ -44,7 +44,7 @@ export default function Guides() {
   }
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="flex min-h-screen flex-col bg-surface">
       <Navbar />
       <PageHero
         eyebrow="Tour Guides"

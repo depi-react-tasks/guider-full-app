@@ -36,7 +36,7 @@ export default function Planner() {
   }
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="flex min-h-screen flex-col bg-surface">
       <Navbar />
       <PageHero
         eyebrow="Guider AI Assistant"

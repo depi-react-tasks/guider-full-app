@@ -6,7 +6,7 @@ import { savedAiTrips } from '../../data/bookings.js'
 
 export default function SavedTrips() {
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="flex min-h-screen flex-col bg-surface">
       <Navbar />
       <div className="container-page pt-6">
         <Breadcrumbs items={[{ label: 'My Account', to: '/account' }, { label: 'Saved AI Trips' }]} />

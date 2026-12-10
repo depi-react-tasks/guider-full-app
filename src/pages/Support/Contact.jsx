@@ -24,7 +24,7 @@ export default function Contact() {
   }
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="flex min-h-screen flex-col bg-surface">
       <Navbar />
       <PageHero eyebrow="Support" title="How Can We Help You?" subtitle="Have a question or need assistance? Send us a message and our team will get back to you." image="img/hero-cairo.jpg" />
 

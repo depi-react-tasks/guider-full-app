@@ -27,7 +27,7 @@ export default function Faqs() {
   const total = results.reduce((sum, section) => sum + section.items.length, 0)
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="flex min-h-screen flex-col bg-surface">
       <Navbar />
       <PageHero eyebrow="Help Center" title="Frequently Asked Questions" subtitle="Find answers to common questions about Guider, trip planning, bookings, and more." />
 

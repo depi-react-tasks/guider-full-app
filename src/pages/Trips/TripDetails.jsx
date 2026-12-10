@@ -16,7 +16,7 @@ export default function TripDetails() {
 
   if (!trip) {
     return (
-      <div className="min-h-screen bg-surface">
+      <div className="flex min-h-screen flex-col bg-surface">
         <Navbar />
         <div className="container-page py-24 text-center">
           <h1 className="text-2xl font-bold text-primary-ink">Trip not found</h1>
@@ -38,7 +38,7 @@ export default function TripDetails() {
   }
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="flex min-h-screen flex-col bg-surface">
       <Navbar />
       <div className="container-page pt-6">
         <Breadcrumbs

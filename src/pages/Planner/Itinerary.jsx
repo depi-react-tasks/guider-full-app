@@ -43,7 +43,7 @@ export default function Itinerary() {
   }
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="flex min-h-screen flex-col bg-surface">
       <Navbar />
       <main className="container-page flex flex-col gap-8 py-10">
         <section className="flex flex-wrap items-end justify-between gap-4">

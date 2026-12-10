@@ -19,7 +19,7 @@ export default function Dashboard() {
   const pending = bookingRequests.filter((item) => item.status === 'pending')
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="flex min-h-screen flex-col bg-surface">
       <Navbar />
       <div className="container-page pt-6">
         <Breadcrumbs items={[{ label: 'My Account' }]} />

@@ -29,7 +29,7 @@ export default function GuideBooking() {
 
   if (!guide) {
     return (
-      <div className="min-h-screen bg-surface">
+      <div className="flex min-h-screen flex-col bg-surface">
         <Navbar />
         <div className="container-page py-24 text-center">
           <h1 className="text-2xl font-bold text-primary-ink">Guide not found</h1>
@@ -42,7 +42,7 @@ export default function GuideBooking() {
 
   if (!loggedIn) {
     return (
-      <div className="min-h-screen bg-surface">
+      <div className="flex min-h-screen flex-col bg-surface">
         <Navbar />
         <div className="container-page py-20">
           <div className="card mx-auto max-w-lg p-8 text-center">
@@ -79,7 +79,7 @@ export default function GuideBooking() {
   }
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="flex min-h-screen flex-col bg-surface">
       <Navbar />
       <div className="container-page pt-6">
         <Breadcrumbs items={[{ label: 'Tour Guides', to: '/guides' }, { label: guide.name, to: `/guides/${guide.slug}` }, { label: 'Guide Booking Request' }]} />

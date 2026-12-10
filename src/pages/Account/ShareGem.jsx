@@ -22,7 +22,7 @@ export default function ShareGem() {
   }
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="flex min-h-screen flex-col bg-surface">
       <Navbar />
       <div className="container-page pt-6">
         <Breadcrumbs items={[{ label: 'My Account', to: '/account' }, { label: 'Share a Hidden Gem' }]} />

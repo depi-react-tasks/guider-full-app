@@ -16,7 +16,7 @@ export default function GuideProfile() {
 
   if (!guide) {
     return (
-      <div className="min-h-screen bg-surface">
+      <div className="flex min-h-screen flex-col bg-surface">
         <Navbar />
         <div className="container-page py-24 text-center">
           <h1 className="text-2xl font-bold text-primary-ink">Guide not found</h1>
@@ -31,7 +31,7 @@ export default function GuideProfile() {
   const first = guide.name.split(' ')[0]
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="flex min-h-screen flex-col bg-surface">
       <Navbar />
       <div className="container-page pt-6">
         <Breadcrumbs items={[{ label: 'Tour Guides', to: '/guides' }, { label: guide.city, to: '/guides' }, { label: guide.name }]} />

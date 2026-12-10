@@ -28,7 +28,7 @@ export default function BookingRequest() {
 
   if (!trip) {
     return (
-      <div className="min-h-screen bg-surface">
+      <div className="flex min-h-screen flex-col bg-surface">
         <Navbar />
         <div className="container-page py-24 text-center">
           <h1 className="text-2xl font-bold text-primary-ink">Trip not found</h1>
@@ -41,7 +41,7 @@ export default function BookingRequest() {
 
   if (!loggedIn) {
     return (
-      <div className="min-h-screen bg-surface">
+      <div className="flex min-h-screen flex-col bg-surface">
         <Navbar />
         <div className="container-page py-20">
           <div className="card mx-auto max-w-lg p-8 text-center">
@@ -81,7 +81,7 @@ export default function BookingRequest() {
   }
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="flex min-h-screen flex-col bg-surface">
       <Navbar />
       <div className="container-page pt-6">
         <Breadcrumbs items={[{ label: 'Trips', to: '/trips' }, { label: trip.name, to: `/trips/${trip.slug}` }, { label: 'Booking Request' }]} />

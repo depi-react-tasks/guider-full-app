@@ -5,7 +5,7 @@ import { PageHero, SectionHead } from '../../components/ui.jsx'
 
 export default function About() {
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="flex min-h-screen flex-col bg-surface">
       <Navbar />
       <PageHero eyebrow="About Guider" title="Discover Beyond the Known" subtitle="Guider connects travelers with Egypt’s iconic landmarks, hidden gems, curated trips, and trusted local guides." image="img/hero-nile.jpg" />
       <section className="container-page py-12">

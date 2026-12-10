@@ -33,7 +33,9 @@ const columns = [
 // Footer from the Stitch screens: navy block, Guider wordmark, three link columns.
 export default function Footer() {
   return (
-    <footer className="mt-16 bg-footer text-white">
+    <>
+      <div className="mt-auto pt-16" aria-hidden="true" />
+      <footer className="bg-footer text-white">
       <div className="container-page grid gap-8 py-12 md:grid-cols-4">
         <div className="flex flex-col gap-2">
           <span className="flex items-center gap-2.5">
@@ -60,6 +62,7 @@ export default function Footer() {
       <div className="border-t border-white/15">
         <div className="container-page py-4 text-xs text-white/60">© 2026 Guider. All rights reserved.</div>
       </div>
-    </footer>
+      </footer>
+    </>
   )
 }

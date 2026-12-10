@@ -18,7 +18,7 @@ export default function DestinationDetails() {
 
   if (!place) {
     return (
-      <div className="min-h-screen bg-surface">
+      <div className="flex min-h-screen flex-col bg-surface">
         <Navbar />
         <div className="container-page py-24 text-center">
           <h1 className="text-2xl font-bold text-primary-ink">Destination not found</h1>
@@ -40,7 +40,7 @@ export default function DestinationDetails() {
   }
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="flex min-h-screen flex-col bg-surface">
       <Navbar />
       <div className="container-page pt-6">
         <Breadcrumbs items={[{ label: 'Explore', to: '/explore' }, { label: place.name }]} />

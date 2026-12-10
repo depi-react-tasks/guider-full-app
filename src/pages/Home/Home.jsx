@@ -14,7 +14,7 @@ export default function Home() {
   const popular = trips.slice(0, 2)
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="flex min-h-screen flex-col bg-surface">
       <Navbar />
 
       {/* Hero — photo over navy, sand pill, display headline, search card */}
