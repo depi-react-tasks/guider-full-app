@@ -29,6 +29,21 @@ All photos are from Wikimedia Commons under the licence shown. Files were resize
 
 ## People
 
-Tour guides, hosts and travellers in the demo are sample people, not real individuals. Guide cards,
-the guide profile and the booking page show generated initials instead of a photo, so no real
-person is presented as a named guide.
+Tour guides and local hosts in the demo are invented sample people, not real individuals. Their
+portraits are AI-generated images of imaginary people, created for this demo, so no real person is
+presented as a named guide. Each portrait was generated from a text prompt with no reference photo,
+and no real person's likeness is used or intended. They are static image files in `public/img/`;
+the site does not call any image generation service at runtime.
+
+| File | Used for |
+| --- | --- |
+| `public/img/guide-karim-mansour.jpg` | Karim Mansour, historical tours, Luxor |
+| `public/img/guide-salma-hassan.jpg` | Salma Hassan, museums, Cairo |
+| `public/img/guide-tariq-al-jebali.jpg` | Tariq Al-Jebali, nature tours, Sinai |
+| `public/img/guide-nour-abdel-rahman.jpg` | Nour Abdel-Rahman, cultural experiences, Aswan |
+| `public/img/guide-youssef-fahmy.jpg` | Youssef Fahmy, city tours, Alexandria |
+| `public/img/guide-layla-mostafa.jpg` | Layla Mostafa, nature tours, Siwa Oasis |
+| `public/img/host-salma-mansour.jpg` | Salma Mansour, pottery master and village host, Siwa |
+| `public/img/host-osama-ramadan.jpg` | Osama Ramadan, desert guide, Siwa |
+
+Initials tiles remain in the code only as a fallback if a portrait fails to load.

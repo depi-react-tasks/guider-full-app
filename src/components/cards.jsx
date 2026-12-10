@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import PersonPhoto, { initialsOf } from './PersonPhoto.jsx'
 
 export function DestinationCard({ place, onSave, saved }) {
   return (
@@ -65,15 +66,19 @@ export function GuideCard({ guide, onSave, saved }) {
   return (
     <article className="flex h-full flex-col overflow-hidden border border-outline bg-card shadow-card">
       <div className="relative h-40 overflow-hidden">
-        {guide.image ? (
-          <img src={guide.image} alt={guide.name} className="h-full w-full object-cover" />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center bg-primary">
-            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white/10 font-headline text-2xl font-semibold text-white">
-              {guide.name.split(' ').map((part) => part[0]).slice(0, 2).join('')}
-            </span>
-          </div>
-        )}
+        <PersonPhoto
+          src={guide.image}
+          name={guide.name}
+          alt={guide.name}
+          className="h-full w-full object-cover"
+          fallback={
+            <div className="flex h-full w-full items-center justify-center bg-primary">
+              <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white/10 font-headline text-2xl font-semibold text-white">
+                {initialsOf(guide.name)}
+              </span>
+            </div>
+          }
+        />
         <button
           type="button"
           onClick={() => onSave?.(guide)}

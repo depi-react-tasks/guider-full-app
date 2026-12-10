@@ -330,8 +330,8 @@ export const placeDetails = {
       { icon: 'nights_stay', title: 'Desert Camp', text: 'Sunset over the Great Sand Sea, then a night sky with no light pollution.' },
     ],
     guides: [
-      { name: 'Salma Mansour', role: 'Pottery master & village host', rating: 4.9, image: null },
-      { name: 'Osama Ramadan', role: 'Desert guide, 12 years', rating: 4.8, image: null },
+      { name: 'Salma Mansour', role: 'Pottery master & village host', rating: 4.9, image: 'img/host-salma-mansour.jpg' },
+      { name: 'Osama Ramadan', role: 'Desert guide, 12 years', rating: 4.8, image: 'img/host-osama-ramadan.jpg' },
     ],
   },
 }

@@ -6,6 +6,7 @@ import { Breadcrumbs, Stepper, Field } from '../../components/ui.jsx'
 import { findGuide } from '../../data/guides.js'
 import { useAuth } from '../../lib/auth.jsx'
 import { addBookingRequest, makeBookingRef, formatRequestDate } from '../../lib/demoStore.js'
+import PersonPhoto, { initialsOf } from '../../components/PersonPhoto.jsx'
 
 const steps = ['Guide Request Details', 'Review Summary', 'Request Submitted']
 
@@ -158,15 +159,19 @@ export default function GuideBooking() {
               </div>
             </div>
             <aside className="card h-fit p-5">
-              {guide.image ? (
-                <img src={guide.image} alt={guide.name} className="h-32 w-full rounded-xl object-cover" />
-              ) : (
-                <div className="flex h-32 w-full items-center justify-center rounded-xl bg-primary">
-                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/10 font-headline text-xl font-semibold text-white">
-                    {guide.name.split(' ').map((part) => part[0]).slice(0, 2).join('')}
-                  </span>
-                </div>
-              )}
+              <PersonPhoto
+                src={guide.image}
+                name={guide.name}
+                alt={guide.name}
+                className="h-32 w-full rounded-xl object-cover"
+                fallback={
+                  <div className="flex h-32 w-full items-center justify-center rounded-xl bg-primary">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/10 font-headline text-xl font-semibold text-white">
+                      {initialsOf(guide.name)}
+                    </span>
+                  </div>
+                }
+              />
               <p className="mt-3 text-xs text-ink-soft">{guide.city}, Egypt</p>
               <h3 className="text-sm font-bold text-primary-ink">{guide.name}</h3>
               <p className="mt-1 text-xs font-semibold text-teal">{guide.specialization}</p>
