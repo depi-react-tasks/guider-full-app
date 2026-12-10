@@ -189,6 +189,7 @@ export default function GuideBooking() {
               <span className="msym text-[40px] text-gold">hourglass_top</span>
               <h1 className="mt-2 text-2xl font-bold text-primary-ink">Your Guide Booking Request Has Been Submitted!</h1>
               <p className="mt-2 text-sm text-ink-soft">Thank you! Your request has been received. You’ll be notified once its status is updated.</p>
+              <p className="mx-auto mt-4 max-w-md rounded-lg bg-surface-low px-3 py-2 text-left text-xs leading-5 text-ink-soft"><span className="font-semibold text-ink">Demo only.</span> Nothing was sent to {guide.name.split(' ')[0]} and no booking exists on a server. The reference below is sample data.</p>
               <div className="mt-6 rounded-2xl bg-muted p-5 text-left">
                 <dl className="space-y-3 text-sm">
                   {[

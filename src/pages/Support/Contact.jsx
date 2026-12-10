@@ -32,8 +32,9 @@ export default function Contact() {
         {sent ? (
           <div className="card p-8 text-center">
             <span className="msym text-[40px] text-primary">check_circle</span>
-            <h2 className="mt-2 text-xl font-bold text-primary-ink">Your Message Has Been Sent!</h2>
-            <p className="mt-2 text-sm text-ink-soft">Thank you for contacting Guider. We’ve received your message and our team will get back to you as soon as possible.</p>
+            <h2 className="mt-2 text-xl font-bold text-primary-ink">Message Received (Demo)</h2>
+            <p className="mt-2 text-sm text-ink-soft">Thank you for writing to Guider.</p>
+            <p className="mx-auto mt-4 max-w-md rounded-lg bg-surface-low px-3 py-2 text-left text-xs leading-5 text-ink-soft"><span className="font-semibold text-ink">Demo only.</span> This form has no server behind it, so nothing was emailed and no one at Guider has seen your message.</p>
             <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
               <Link to="/home" className="btn-primary justify-center">Back to Home</Link>
               <Link to="/faqs" className="btn-outline justify-center">Browse FAQs</Link>

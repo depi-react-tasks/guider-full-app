@@ -8,6 +8,7 @@ export default function ShareGem() {
   const [form, setForm] = useState({ name: '', city: '', category: 'Hidden Gems', description: '' })
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
+  const [review, setReview] = useState(false)
 
   const set = (key) => (event) => setForm({ ...form, [key]: event.target.value })
 
@@ -18,7 +19,7 @@ export default function ShareGem() {
     if (!form.city.trim()) next.city = 'Please enter the city or area.'
     if (!form.description.trim()) next.description = 'Please add a short description.'
     setErrors(next)
-    if (Object.keys(next).length === 0) setSent(true)
+    if (Object.keys(next).length === 0) setReview(true)
   }
 
   return (
@@ -37,12 +38,36 @@ export default function ShareGem() {
               <span className="msym text-[40px] text-gold">hourglass_top</span>
               <h2 className="mt-2 text-xl font-bold text-primary-ink">Your Hidden Gem has been submitted successfully!</h2>
               <p className="mt-2 text-sm text-ink-soft">Thank you for sharing your discovery with the Guider community. Your recommendation is now pending review.</p>
+              <p className="mx-auto mt-4 max-w-md rounded-lg bg-surface-low px-3 py-2 text-left text-xs leading-5 text-ink-soft"><span className="font-semibold text-ink">Demo only.</span> There is no review queue in this demo, so this stays pending and nothing is published.</p>
               <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
                 <Link to="/account" className="btn-primary justify-center">View My Contributions</Link>
                 <button type="button" onClick={() => { setSent(false); setForm({ name: '', city: '', category: 'Hidden Gems', description: '' }) }} className="btn-outline justify-center">Share another place</button>
               </div>
             </div>
           ) : (
+            review ? (
+            <div className="card mt-6 space-y-4 p-6">
+              <h2 className="text-lg font-bold text-primary-ink">Review Submission</h2>
+              <p className="text-sm text-ink-soft">Check the details below, then submit your recommendation.</p>
+              <dl className="space-y-3 rounded-2xl bg-muted p-5 text-sm">
+                {[
+                  ['Place Name', form.name],
+                  ['Location / City', form.city],
+                  ['Category', form.category],
+                  ['Description', form.description],
+                ].map(([label, value]) => (
+                  <div key={label} className="flex justify-between gap-4">
+                    <dt className="text-ink-soft">{label}</dt>
+                    <dd className="max-w-[60%] text-right font-semibold text-primary-ink">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="flex flex-wrap justify-between gap-2">
+                <button type="button" onClick={() => setReview(false)} className="btn-outline"><span className="msym text-[18px]">edit</span> Edit Details</button>
+                <button type="button" onClick={() => setSent(true)} className="btn-primary">Submit Recommendation</button>
+              </div>
+            </div>
+            ) : (
             <form onSubmit={submit} className="card mt-6 space-y-4 p-6">
               <Field label="Place Name" required error={errors.name}>
                 <input value={form.name} onChange={set('name')} className="input py-2" placeholder="Tunis Village Pottery Alley" />
@@ -63,13 +88,14 @@ export default function ShareGem() {
               </Field>
               <div className="rounded-xl border border-dashed border-outline p-6 text-center text-xs text-ink-soft">
                 <span className="msym text-[24px] text-ink-muted">add_photo_alternate</span>
-                <p className="mt-1">Drag and drop photos here, or select from your device (demo only)</p>
+                <p className="mt-1">Photo upload isn’t wired up in this demo, so no file is read or sent.</p>
               </div>
               <div className="flex flex-wrap justify-between gap-2">
                 <Link to="/account" className="btn-outline">Cancel</Link>
-                <button type="submit" className="btn-primary">Submit Recommendation</button>
+                <button type="submit" className="btn-primary">Continue to Review</button>
               </div>
             </form>
+            )
           )}
         </div>
       </section>
