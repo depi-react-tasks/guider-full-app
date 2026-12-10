@@ -5,6 +5,7 @@ import { StatusBadge, Breadcrumbs } from '../../components/ui.jsx'
 import { useAuth } from '../../lib/auth.jsx'
 import { bookingRequests, savedAiTrips, wishlist, contributions } from '../../data/bookings.js'
 import { getSavedDestinations, getGems, getBookingRequests, formatRequestDate } from '../../lib/demoStore.js'
+import { destinations } from '../../data/destinations.js'
 
 const tabs = [
   { label: 'Overview', icon: 'dashboard', to: '/account' },
@@ -19,7 +20,10 @@ export default function Dashboard() {
   const { user, signOut } = useAuth()
   const pending = [...getBookingRequests(), ...bookingRequests].filter((item) => item.status === 'pending')
   const recentRequest = pending[0]
-  const savedHere = getSavedDestinations()
+  const savedHere = getSavedDestinations().map((item) => {
+    const live = destinations.find((entry) => entry.slug === item.slug)
+    return live ? { ...item, title: live.name, meta: `${live.city} - ${live.category}`, image: live.image } : item
+  })
   const wishlistItems = [...savedHere, ...wishlist.filter((item) => !savedHere.some((saved) => saved.slug === item.slug))]
   const gemItems = getGems().map((gem) => ({
     city: gem.city,
@@ -135,7 +139,13 @@ export default function Dashboard() {
               <ul className="mt-3 divide-y divide-muted2">
                 {wishlistItems.slice(0, 3).map((item) => (
                   <li key={item.title} className="flex items-center gap-3 py-3">
-                    <img src={item.image} alt="" className="h-12 w-16 rounded-lg object-cover" />
+                    {item.image ? (
+                      <img src={item.image} alt="" className="h-12 w-16 rounded-lg object-cover" />
+                    ) : (
+                      <span className="flex h-12 w-16 items-center justify-center rounded-lg bg-primary text-xs font-semibold text-white">
+                        {item.title.split(' ').map((part) => part[0]).slice(0, 2).join('')}
+                      </span>
+                    )}
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-bold text-primary-ink">{item.title}</p>
                       <p className="text-xs text-ink-soft">{item.meta}</p>

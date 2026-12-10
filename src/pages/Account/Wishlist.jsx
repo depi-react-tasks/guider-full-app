@@ -4,9 +4,17 @@ import Navbar from '../../components/Navbar.jsx'
 import Footer from '../../components/Footer.jsx'
 import { Breadcrumbs, EmptyState } from '../../components/ui.jsx'
 import { getSavedDestinations, removeDestination } from '../../lib/demoStore.js'
+import { destinations } from '../../data/destinations.js'
+
+// Saved entries only carry the slug, so the card always shows the current photo and copy.
+const withCurrentData = (item) => {
+  const live = destinations.find((entry) => entry.slug === item.slug)
+  if (!live) return item
+  return { ...item, title: live.name, meta: `${live.city} - ${live.category}`, image: live.image }
+}
 
 export default function Wishlist() {
-  const [items, setItems] = useState(() => getSavedDestinations())
+  const [items, setItems] = useState(() => getSavedDestinations().map(withCurrentData))
 
   return (
     <div className="flex min-h-screen flex-col bg-surface">
@@ -47,7 +55,7 @@ export default function Wishlist() {
                     <Link to={`/explore/${item.slug}`} className="btn-primary px-3 py-1.5 text-xs">View Destination</Link>
                     <button
                       type="button"
-                      onClick={() => setItems(removeDestination(item.slug))}
+                      onClick={() => setItems(removeDestination(item.slug).map(withCurrentData))}
                       className="btn-outline px-3 py-1.5 text-xs"
                     >
                       <span className="msym text-[16px]">heart_minus</span> Remove
