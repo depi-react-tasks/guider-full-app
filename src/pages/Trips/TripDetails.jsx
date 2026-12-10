@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import Navbar from '../../components/Navbar.jsx'
 import Footer from '../../components/Footer.jsx'
-import { Breadcrumbs, SignInPrompt } from '../../components/ui.jsx'
+import { Breadcrumbs } from '../../components/ui.jsx'
 import { findTrip } from '../../data/trips.js'
 import { useAuth } from '../../lib/auth.jsx'
 
@@ -13,7 +13,6 @@ export default function TripDetails() {
   const trip = findTrip(slug)
   const [travellers, setTravellers] = useState(2)
   const [date, setDate] = useState('')
-  const [prompt, setPrompt] = useState(false)
 
   if (!trip) {
     return (
@@ -32,7 +31,7 @@ export default function TripDetails() {
 
   const onBook = () => {
     if (!loggedIn) {
-      setPrompt(true)
+      navigate(`/login?next=${encodeURIComponent(bookingPath)}`)
       return
     }
     navigate(bookingPath)
@@ -159,14 +158,6 @@ export default function TripDetails() {
         </aside>
       </section>
 
-      <SignInPrompt
-        open={prompt}
-        title="Sign in to request this booking"
-        text={`You will return directly to ${trip.name} to complete your request.`}
-        cta="Log In & Continue Booking"
-        onClose={() => setPrompt(false)}
-        onContinue={() => navigate(`/login?next=${encodeURIComponent(bookingPath)}`)}
-      />
       <Footer />
     </div>
   )

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import Navbar from '../../components/Navbar.jsx'
 import Footer from '../../components/Footer.jsx'
-import { Breadcrumbs, SignInPrompt } from '../../components/ui.jsx'
+import { Breadcrumbs } from '../../components/ui.jsx'
 import { findGuide } from '../../data/guides.js'
 import { useAuth } from '../../lib/auth.jsx'
 
@@ -11,7 +11,6 @@ export default function GuideProfile() {
   const navigate = useNavigate()
   const { loggedIn } = useAuth()
   const guide = findGuide(slug)
-  const [prompt, setPrompt] = useState(false)
   const [showContact, setShowContact] = useState(false)
   const [saved, setSaved] = useState(false)
 
@@ -52,7 +51,7 @@ export default function GuideProfile() {
             <button type="button" onClick={() => setShowContact(true)} className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold backdrop-blur">
               <span className="msym text-[18px]">mail</span> Contact Guide
             </button>
-            <button type="button" onClick={() => (loggedIn ? navigate(bookPath) : setPrompt(true))} className="btn-primary">
+            <button type="button" onClick={() => (loggedIn ? navigate(bookPath) : navigate(`/login?next=${encodeURIComponent(bookPath)}`))} className="btn-primary">
               Book This Guide
             </button>
           </div>
@@ -127,7 +126,7 @@ export default function GuideProfile() {
         <aside className="card sticky top-24 h-fit p-5">
           <h3 className="text-sm font-bold text-primary-ink">Explore with This Guide</h3>
           <p className="mt-2 text-sm text-ink-soft">Request a guided experience tailored to your travel plans. Choose your preferred date, duration, and meeting point.</p>
-          <button type="button" onClick={() => (loggedIn ? navigate(bookPath) : setPrompt(true))} className="btn-primary mt-4 w-full justify-center">
+          <button type="button" onClick={() => (loggedIn ? navigate(bookPath) : navigate(`/login?next=${encodeURIComponent(bookPath)}`))} className="btn-primary mt-4 w-full justify-center">
             Book This Guide
           </button>
           <button type="button" onClick={() => setSaved(!saved)} className="btn-outline mt-2 w-full justify-center">
@@ -140,14 +139,6 @@ export default function GuideProfile() {
         </aside>
       </section>
 
-      <SignInPrompt
-        open={prompt}
-        title={`Sign in to book ${first}`}
-        text={`You will return right to ${guide.name}’s profile to complete your booking request.`}
-        cta="Log In & Continue"
-        onClose={() => setPrompt(false)}
-        onContinue={() => navigate(`/login?next=${encodeURIComponent(bookPath)}`)}
-      />
       <Footer />
     </div>
   )

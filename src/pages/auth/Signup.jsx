@@ -41,6 +41,7 @@ export default function Signup() {
 
       <main className="grid flex-1 grid-cols-1 lg:grid-cols-12">
         <AuthHero
+          image="img/stitch/white-desert-national-park-in-farafra.jpg"
           badge={`Intended Destination: ${intendedDestination(next)}`}
           title="Create Your Guider Account"
           subtitle="Save destinations, request trips and guides, and keep every AI itinerary in one place."

@@ -50,7 +50,8 @@ export default function Guides() {
         eyebrow="Tour Guides"
         title="Find Your Perfect Local Tour Guide"
         subtitle="Discover experienced local guides who help you explore destinations, uncover hidden stories, and enjoy unforgettable experiences."
-        image="img/hero-nubian.jpg"
+        image="img/stitch/local-egyptian-tour-guide-sharing-temple.jpg"
+        align="center"
       >
         <div className="flex w-full max-w-xl items-center gap-2 rounded-full bg-card p-2 shadow-hover">
           <span className="msym pl-2 text-ink-muted">search</span>

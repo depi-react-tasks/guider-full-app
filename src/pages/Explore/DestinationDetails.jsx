@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import Navbar from '../../components/Navbar.jsx'
 import Footer from '../../components/Footer.jsx'
-import { Breadcrumbs, SignInPrompt } from '../../components/ui.jsx'
+import { Breadcrumbs } from '../../components/ui.jsx'
 import { findDestination } from '../../data/destinations.js'
 import { useAuth } from '../../lib/auth.jsx'
 
@@ -15,7 +15,6 @@ export default function DestinationDetails() {
   const [params] = useSearchParams()
   // Coming back from login after tapping Save: the item is saved already.
   const [saved, setSaved] = useState(params.get('save') === '1')
-  const [prompt, setPrompt] = useState(false)
 
   if (!place) {
     return (
@@ -32,7 +31,9 @@ export default function DestinationDetails() {
 
   const onSave = () => {
     if (!loggedIn) {
-      setPrompt(true)
+      // Straight to login, as the Stitch auth-redirect screen shows; coming
+      // back marks the destination as saved.
+      navigate(`/login?next=${encodeURIComponent(`/explore/${place.slug}?save=1`)}`)
       return
     }
     setSaved(true)
@@ -130,14 +131,6 @@ export default function DestinationDetails() {
         </aside>
       </section>
 
-      <SignInPrompt
-        open={prompt}
-        title="Sign in to save destinations"
-        text="You are currently browsing as a guest. Sign in to save places across devices and build your trip. You will return right here after logging in."
-        cta="Log In / Sign Up"
-        onClose={() => setPrompt(false)}
-        onContinue={() => navigate(`/login?next=${encodeURIComponent(`/explore/${place.slug}?save=1`)}`)}
-      />
       <Footer />
     </div>
   )

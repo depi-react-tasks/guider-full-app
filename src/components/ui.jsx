@@ -2,20 +2,20 @@ import { Link } from 'react-router-dom'
 
 // Small shared pieces used by more than one page.
 
-export function PageHero({ eyebrow, title, subtitle, image, children }) {
+export function PageHero({ eyebrow, title, subtitle, image, children, align = 'left' }) {
   return (
     <section className="relative overflow-hidden bg-primary text-white">
       {image && <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />}
-      <div className="container-page relative z-10 flex flex-col gap-3 py-12 md:py-16">
+      <div className={`container-page relative z-10 flex flex-col gap-3 py-12 md:py-16 ${align === 'center' ? 'items-center text-center' : ''}`}>
         {eyebrow && (
           <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-gold px-3 py-1 text-xs font-semibold text-on-gold">
             {eyebrow}
           </span>
         )}
-        <h1 className="max-w-3xl font-headline text-[32px] font-bold leading-[38px] tracking-[-0.5px] md:text-[48px] md:leading-[56px] md:tracking-[-0.75px]">
+        <h1 className={`${align === 'center' ? 'mx-auto' : ''} max-w-3xl font-headline text-[32px] font-bold leading-[38px] tracking-[-0.5px] md:text-[48px] md:leading-[56px] md:tracking-[-0.75px]`}>
           {title}
         </h1>
-        {subtitle && <p className="max-w-2xl text-sm leading-6 text-white md:text-base">{subtitle}</p>}
+        {subtitle && <p className={`${align === 'center' ? 'mx-auto' : ''} max-w-2xl text-sm leading-6 text-white md:text-base`}>{subtitle}</p>}
         {children && <div className="mt-3">{children}</div>}
       </div>
     </section>

@@ -17,7 +17,7 @@ export const guides = [
     specialization: 'Historical Tours',
     languages: ['English', 'Arabic', 'French'],
     years: 12,
-    image: 'img/testimonial-sarah.jpg',
+    image: 'img/stitch/karim-mansour-local-tour-guide-in-luxor.jpg',
     email: 'karim.mansour@guider.eg',
     phone: '+20 102 441 8820',
     about:
@@ -40,7 +40,7 @@ export const guides = [
     specialization: 'Museums',
     languages: ['Arabic', 'English'],
     years: 8,
-    image: 'img/avatar.jpg',
+    image: 'img/stitch/salma-hassan-local-tour-guide-in-cairo.jpg',
     email: 'salma.hassan@guider.eg',
     phone: '+20 100 224 7710',
     about:
@@ -62,7 +62,7 @@ export const guides = [
     specialization: 'Nature Tours',
     languages: ['Arabic', 'English', 'German'],
     years: 15,
-    image: 'img/hero-nubian.jpg',
+    image: 'img/stitch/tariq-al-jebali-local-tour-guide-in-sina.jpg',
     email: 'tariq.jebali@guider.eg',
     phone: '+20 106 338 1190',
     about:
@@ -84,7 +84,7 @@ export const guides = [
     specialization: 'Cultural Experiences',
     languages: ['Arabic', 'English', 'Spanish'],
     years: 9,
-    image: 'img/gem-nubian.jpg',
+    image: 'img/stitch/layla-nabil-local-tour-guide-in-aswan.jpg',
     email: 'nour.rahman@guider.eg',
     phone: '+20 109 771 4402',
     about:
@@ -106,7 +106,7 @@ export const guides = [
     specialization: 'City Tours',
     languages: ['Arabic', 'English', 'French'],
     years: 6,
-    image: 'img/place-marsa-alam.jpg',
+    image: 'img/stitch/omar-el-sharif-local-tour-guide-in-alexa.jpg',
     email: 'youssef.fahmy@guider.eg',
     phone: '+20 101 664 2205',
     about:
@@ -128,7 +128,7 @@ export const guides = [
     specialization: 'Nature Tours',
     languages: ['Arabic', 'English'],
     years: 7,
-    image: 'img/gem-siwa.jpg',
+    image: 'img/stitch/youssef-barakat-local-tour-guide-in-siwa.jpg',
     email: 'layla.mostafa@guider.eg',
     phone: '+20 105 220 9984',
     about:
