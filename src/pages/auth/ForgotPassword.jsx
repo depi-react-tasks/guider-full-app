@@ -60,7 +60,7 @@ export default function ForgotPassword() {
                   <h1 className="font-headline text-2xl font-semibold text-ink">Forgot Your Password?</h1>
                   <p className="text-sm text-ink-soft">Enter the email on your account and we’ll send reset instructions.</p>
                 </div>
-                <form onSubmit={submit} className="flex flex-col gap-4">
+                <form onSubmit={submit} noValidate className="flex flex-col gap-4">
                   <Field label="Email Address" required error={error}>
                     <div className="relative">
                       <span className="msym pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-ink-muted">mail</span>

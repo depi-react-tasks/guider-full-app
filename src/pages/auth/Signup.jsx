@@ -79,7 +79,7 @@ export default function Signup() {
                   <p className="text-sm text-ink-soft">Only the essentials — get started in under a minute.</p>
                 </div>
 
-                <form onSubmit={submit} className="flex flex-col gap-4">
+                <form onSubmit={submit} noValidate className="flex flex-col gap-4">
                   <Field label="Full Name" required error={errors.name}>
                     <input value={form.name} onChange={set('name')} className="input py-2.5" placeholder="Your full name" autoComplete="name" />
                   </Field>

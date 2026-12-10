@@ -60,7 +60,7 @@ export default function Login() {
                   <p className="text-sm text-ink-soft">Enter your credentials to access your Guider account.</p>
                 </div>
 
-                <form onSubmit={submit} className="flex flex-col gap-4">
+                <form onSubmit={submit} noValidate className="flex flex-col gap-4">
                   <Field label="Email Address" required error={errors.email}>
                     <div className="relative">
                       <span className="msym pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-ink-muted">mail</span>
