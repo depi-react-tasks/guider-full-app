@@ -73,9 +73,11 @@ export default function Explore() {
             placeholder="Search destinations, cities, or places..."
             className="w-full bg-transparent px-1 py-2 text-sm text-ink placeholder:text-ink-muted focus:outline-none"
           />
-          <button type="button" onClick={clearAll} className="btn-primary px-4 py-2 text-xs">
-            Clear
-          </button>
+          {query && (
+            <button type="button" onClick={clearAll} className="btn-primary px-4 py-2 text-xs">
+              Clear
+            </button>
+          )}
         </div>
       </PageHero>
 
