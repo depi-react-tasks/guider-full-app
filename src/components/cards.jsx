@@ -63,37 +63,47 @@ export function TripCard({ trip }) {
 
 export function GuideCard({ guide, onSave, saved }) {
   return (
-    <article className="flex h-full flex-col gap-3 rounded-2xl border border-muted2 bg-card p-4 shadow-card">
-      <div className="flex items-start gap-3">
-        <img src={guide.image} alt={guide.name} className="h-16 w-16 rounded-2xl object-cover" />
-        <div className="min-w-0 flex-1">
-          <h3 className="break-words text-lg font-semibold leading-snug text-ink">{guide.name}</h3>
-          <p className="flex items-center gap-1 text-xs text-ink-soft">
-            <span className="msym text-[14px] text-ink-muted">location_on</span>
-            {guide.city} - {guide.years} years
-          </p>
-          <p className="mt-1 text-xs font-semibold text-teal">{guide.specialization}</p>
-          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-soft">{guide.about}</p>
-        </div>
+    <article className="flex h-full flex-col overflow-hidden border border-outline bg-card shadow-card">
+      <div className="relative h-40 overflow-hidden">
+        <img src={guide.image} alt={guide.name} className="h-full w-full object-cover" />
         <button
           type="button"
           onClick={() => onSave?.(guide)}
           aria-label={saved ? 'Saved' : 'Save guide'}
-          className={`flex h-8 w-8 items-center justify-center rounded-full hover:bg-muted ${saved ? 'text-danger' : 'text-ink-soft'}`}
+          className={`absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-card/95 ${
+            saved ? 'text-danger' : 'text-ink-soft'
+          }`}
         >
           <span className={`msym text-[18px] ${saved ? 'msym-fill' : ''}`}>favorite</span>
         </button>
       </div>
-      <p className="min-h-[1.1rem] text-xs leading-relaxed text-ink-soft">
-        <span className="font-semibold text-ink">Languages:</span> {guide.languages.join(', ')}
-      </p>
-      <div className="mt-auto flex items-center gap-2">
-        <Link to={`/guides/${guide.slug}`} className="btn-outline flex-1 justify-center px-3 py-2 text-xs">
-          View Profile
-        </Link>
-        <Link to={`/guides/${guide.slug}/book`} className="btn-primary flex-1 justify-center px-3 py-2 text-xs">
-          Contact Guide
-        </Link>
+      <div className="flex flex-1 flex-col gap-2 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="flex items-center gap-1 text-xs text-ink-soft">
+            <span className="msym text-[14px] text-ink-muted">location_on</span>
+            {guide.city}
+          </span>
+          <span className="rounded-full bg-surface-low px-2.5 py-0.5 text-[11px] font-semibold text-ink-soft">
+            {guide.specialization}
+          </span>
+        </div>
+        <h3 className="break-words text-lg font-semibold leading-snug text-ink">{guide.name}</h3>
+        <p className="line-clamp-3 flex-1 text-xs leading-relaxed text-ink-soft">{guide.about}</p>
+        <div className="flex flex-wrap gap-1.5">
+          {guide.languages.map((language) => (
+            <span key={language} className="rounded-full border border-outline px-2 py-0.5 text-[11px] font-semibold text-ink-soft">
+              {language}
+            </span>
+          ))}
+        </div>
+        <div className="mt-1 flex items-center gap-2">
+          <Link to={`/guides/${guide.slug}/book`} className="btn-outline flex-1 justify-center px-3 py-2 text-xs">
+            Contact Guide
+          </Link>
+          <Link to={`/guides/${guide.slug}`} className="btn-primary flex-1 justify-center px-3 py-2 text-xs">
+            View Profile
+          </Link>
+        </div>
       </div>
     </article>
   )
