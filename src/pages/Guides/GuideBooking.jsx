@@ -163,7 +163,7 @@ export default function GuideBooking() {
                 src={guide.image}
                 name={guide.name}
                 alt={guide.name}
-                className="h-32 w-full rounded-xl object-cover"
+                className="h-32 w-full rounded-xl object-cover object-[center_25%]"
                 fallback={
                   <div className="flex h-32 w-full items-center justify-center rounded-xl bg-primary">
                     <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/10 font-headline text-xl font-semibold text-white">

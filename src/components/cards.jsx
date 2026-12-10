@@ -70,7 +70,7 @@ export function GuideCard({ guide, onSave, saved }) {
           src={guide.image}
           name={guide.name}
           alt={guide.name}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover object-[center_25%]"
           fallback={
             <div className="flex h-full w-full items-center justify-center bg-primary">
               <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white/10 font-headline text-2xl font-semibold text-white">
