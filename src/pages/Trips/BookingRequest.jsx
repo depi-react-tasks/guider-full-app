@@ -5,6 +5,7 @@ import Footer from '../../components/Footer.jsx'
 import { Breadcrumbs, Stepper, Field } from '../../components/ui.jsx'
 import { findTrip } from '../../data/trips.js'
 import { useAuth } from '../../lib/auth.jsx'
+import { addBookingRequest, makeBookingRef, formatRequestDate } from '../../lib/demoStore.js'
 
 const steps = ['Booking Request', 'Review Summary', 'Request Submitted']
 
@@ -25,6 +26,7 @@ export default function BookingRequest() {
     notes: '',
   })
   const [errors, setErrors] = useState({})
+  const [submitted, setSubmitted] = useState(null)
 
   if (!trip) {
     return (
@@ -77,6 +79,24 @@ export default function BookingRequest() {
   const next = () => {
     if (step === 1 && !validate()) return
     setStep(step + 1)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const submit = () => {
+    // Demo only: the request is kept in this browser so My Booking Requests can show it.
+    const entry = addBookingRequest({
+      ref: makeBookingRef('GDR-2026'),
+      type: 'trip',
+      title: trip.name,
+      slug: trip.slug,
+      date: form.date,
+      travellers: form.travellers,
+      duration: trip.durationLong,
+      destination: trip.destination,
+      price: trip.price,
+    })
+    setSubmitted(entry)
+    setStep(3)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -155,7 +175,7 @@ export default function BookingRequest() {
                 {[
                   ['Trip', `${trip.name} (${trip.destination})`],
                   ['Duration & Price', `${trip.durationLong} - $${trip.price} per traveler`],
-                  ['Preferred Date', form.date],
+                  ['Preferred Date', formatRequestDate(form.date)],
                   ['Travelers', `${form.travellers} Travelers`],
                   ['Full Name', form.name],
                   ['Email & Phone', `${form.email} - ${form.phone}`],
@@ -177,7 +197,7 @@ export default function BookingRequest() {
                 <button type="button" onClick={() => setStep(1)} className="btn-outline">
                   <span className="msym text-[18px]">edit</span> Edit Details
                 </button>
-                <button type="button" onClick={next} className="btn-primary">Confirm Booking Request</button>
+                <button type="button" onClick={submit} className="btn-primary">Confirm Booking Request</button>
               </div>
             </div>
             <aside className="card h-fit p-5">
@@ -197,10 +217,10 @@ export default function BookingRequest() {
               <div className="mt-6 rounded-2xl bg-muted p-5 text-left">
                 <dl className="space-y-3 text-sm">
                   {[
-                    ['Booking Reference', 'GDR-2026-8419'],
+                    ['Booking Reference', submitted?.ref || 'GDR-2026-0000'],
                     ['Booking Status', 'Pending Review'],
                     ['Selected Trip', trip.name],
-                    ['Date & Travelers', `${form.date} - ${form.travellers} Travelers`],
+                    ['Date & Travelers', `${formatRequestDate(submitted?.date || form.date)} - ${submitted?.travellers || form.travellers} Travelers`],
                   ].map(([label, value]) => (
                     <div key={label} className="flex justify-between gap-3">
                       <dt className="text-ink-soft">{label}</dt>

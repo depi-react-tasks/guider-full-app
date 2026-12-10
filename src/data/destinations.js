@@ -61,7 +61,7 @@ export const destinations = [
     category: 'Historical Sites',
     tagline: 'Historical Sites & Temples',
     hiddenGem: false,
-    image: 'img/place-khan.jpg',
+    image: 'img/place-karnak.jpg',
     short: 'Monumental open-air sanctuary of towering hypostyle columns and sacred lakes.',
     description:
       'The largest ancient religious site in the world, built over two thousand years. Its Great Hypostyle Hall holds 134 columns, and the sacred lake still reflects the sky at sunset.',

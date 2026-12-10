@@ -4,12 +4,42 @@ import Navbar from '../../components/Navbar.jsx'
 import Footer from '../../components/Footer.jsx'
 import { Breadcrumbs, StatusBadge, EmptyState } from '../../components/ui.jsx'
 import { bookingRequests } from '../../data/bookings.js'
+import { getBookingRequests, formatRequestDate } from '../../lib/demoStore.js'
 
 const tabs = ['pending', 'accepted', 'rejected']
 
+const fallbackNote = {
+  pending: 'Your request is waiting for review.',
+  accepted: 'Your booking request has been accepted.',
+  rejected: 'Unfortunately, your booking request was not accepted.',
+}
+
 export default function Bookings() {
   const [tab, setTab] = useState('pending')
-  const list = bookingRequests.filter((item) => item.status === tab)
+  const [openRef, setOpenRef] = useState(null)
+
+  // Requests submitted in this browser come first; the rest are the demo account's samples.
+  const stored = getBookingRequests()
+  const all = [...stored, ...bookingRequests]
+  const list = all.filter((item) => item.status === tab)
+
+  const details = (item) => {
+    const rows = [
+      ['Booking Reference', item.ref],
+      ['Status', item.status === 'pending' ? 'Pending review' : item.status === 'accepted' ? 'Accepted' : 'Not accepted'],
+      ['Preferred Date', formatRequestDate(item.date) || item.date || 'See summary'],
+      ['Travelers', item.travellers ? `${item.travellers} Travelers` : 'See summary'],
+    ]
+    if (item.type === 'guide') {
+      if (item.duration) rows.push(['Duration', item.duration])
+      if (item.language) rows.push(['Language', item.language])
+      if (item.meeting) rows.push(['Meeting Location', item.meeting])
+    } else {
+      if (item.duration) rows.push(['Duration', item.duration])
+      if (item.destination) rows.push(['Route', item.destination])
+    }
+    return rows
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-surface">
@@ -29,9 +59,13 @@ export default function Bookings() {
           </div>
         </div>
 
+        <p className="mt-4 rounded-lg bg-surface-low px-3 py-2 text-xs leading-5 text-ink-soft">
+          <span className="font-semibold text-ink">Demo only.</span> Requests you submit here are saved in this browser only. Nothing was sent to an organiser or guide, and no one reviews them.
+        </p>
+
         <div className="mt-6 flex flex-wrap gap-2">
           {tabs.map((item) => {
-            const count = bookingRequests.filter((request) => request.status === item).length
+            const count = all.filter((request) => request.status === item).length
             return (
               <button
                 key={item}
@@ -57,8 +91,33 @@ export default function Bookings() {
                 </div>
                 <h2 className="mt-2 text-base font-bold text-primary-ink">{item.title}</h2>
                 <p className="mt-1 text-xs text-ink-soft">{item.meta}</p>
-                <p className="mt-2 text-sm text-ink-soft">{item.note}</p>
-                <Link to="/account" className="mt-3 inline-flex text-xs font-bold text-primary">View Details</Link>
+                <p className="mt-2 text-sm text-ink-soft">{item.note || fallbackNote[item.status]}</p>
+
+                {openRef === item.ref && (
+                  <dl className="mt-3 space-y-2 rounded-xl bg-muted p-4 text-sm">
+                    {details(item).map(([label, value]) => (
+                      <div key={label} className="flex flex-wrap justify-between gap-2">
+                        <dt className="text-ink-soft">{label}</dt>
+                        <dd className="font-semibold text-primary-ink">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+
+                <div className="mt-3 flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => setOpenRef(openRef === item.ref ? null : item.ref)}
+                    className="text-xs font-bold text-primary"
+                  >
+                    {openRef === item.ref ? 'Hide Details' : 'View Details'}
+                  </button>
+                  {item.type === 'guide' ? (
+                    <Link to={`/guides/${item.slug}`} className="text-xs font-bold text-primary">View Guide</Link>
+                  ) : (
+                    <Link to={`/trips/${item.slug}`} className="text-xs font-bold text-primary">View Trip</Link>
+                  )}
+                </div>
               </article>
             ))
           )}

@@ -2,6 +2,7 @@
 // submissions live in this browser. Nothing is sent to a server.
 const WISHLIST_KEY = 'guider_wishlist_v1'
 const GEMS_KEY = 'guider_gems_v1'
+const BOOKINGS_KEY = 'guider_bookings_v1'
 
 function read(key) {
   try {
@@ -43,4 +44,35 @@ export function getGems() {
 export function addGem(gem) {
   write(GEMS_KEY, [{ ...gem, submittedAt: new Date().toISOString() }, ...getGems()])
   return getGems()
+}
+
+export function getBookingRequests() {
+  return read(BOOKINGS_KEY)
+}
+
+// Stores only what My Booking Requests needs: no contact details, no notes.
+export function addBookingRequest(request) {
+  const entry = { ...request, status: 'pending', submittedAt: new Date().toISOString() }
+  write(BOOKINGS_KEY, [entry, ...getBookingRequests()])
+  return entry
+}
+
+export function makeBookingRef(prefix) {
+  const used = new Set(getBookingRequests().map((item) => item.ref))
+  let ref
+  do {
+    ref = `${prefix}-${1000 + Math.floor(Math.random() * 9000)}`
+  } while (used.has(ref))
+  return ref
+}
+
+export function formatRequestDate(iso) {
+  if (!iso) return ''
+  const [year, month, day] = String(iso).split('-').map(Number)
+  if (!year || !month || !day) return iso
+  return new Date(year, month - 1, day).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  })
 }

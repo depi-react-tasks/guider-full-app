@@ -5,6 +5,7 @@ import Footer from '../../components/Footer.jsx'
 import { Breadcrumbs, Stepper, Field } from '../../components/ui.jsx'
 import { findGuide } from '../../data/guides.js'
 import { useAuth } from '../../lib/auth.jsx'
+import { addBookingRequest, makeBookingRef, formatRequestDate } from '../../lib/demoStore.js'
 
 const steps = ['Guide Request Details', 'Review Summary', 'Request Submitted']
 
@@ -26,6 +27,7 @@ export default function GuideBooking() {
     notes: '',
   })
   const [errors, setErrors] = useState({})
+  const [submitted, setSubmitted] = useState(null)
 
   if (!guide) {
     return (
@@ -75,6 +77,25 @@ export default function GuideBooking() {
   const next = () => {
     if (step === 1 && !validate()) return
     setStep(step + 1)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const submit = () => {
+    // Demo only: the request is kept in this browser so My Booking Requests can show it.
+    const entry = addBookingRequest({
+      ref: makeBookingRef('GDR-G-2026'),
+      type: 'guide',
+      title: `${guide.name} — ${guide.specialization || 'Private Guide'}`,
+      slug: guide.slug,
+      date: form.date,
+      travellers: form.travellers,
+      duration: form.duration,
+      language: form.language,
+      meeting: form.meeting,
+      city: guide.city,
+    })
+    setSubmitted(entry)
+    setStep(3)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -153,7 +174,7 @@ export default function GuideBooking() {
               <dl className="mt-6 divide-y divide-muted2 text-sm">
                 {[
                   ['Selected Guide', `${guide.name} (${guide.city})`],
-                  ['Preferred Date', form.date],
+                  ['Preferred Date', formatRequestDate(form.date)],
                   ['Duration', form.duration],
                   ['Travelers & Language', `${form.travellers} Travelers - ${form.language}`],
                   ['Meeting Location', form.meeting],
@@ -173,7 +194,7 @@ export default function GuideBooking() {
               </p>
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
                 <button type="button" onClick={() => setStep(1)} className="btn-outline"><span className="msym text-[18px]">edit</span> Edit Details</button>
-                <button type="button" onClick={next} className="btn-primary">Submit Booking Request</button>
+                <button type="button" onClick={submit} className="btn-primary">Submit Booking Request</button>
               </div>
             </div>
             <aside className="card h-fit p-5">
@@ -193,10 +214,11 @@ export default function GuideBooking() {
               <div className="mt-6 rounded-2xl bg-muted p-5 text-left">
                 <dl className="space-y-3 text-sm">
                   {[
-                    ['Booking Reference', 'GDR-G-2026-3912'],
+                    ['Booking Reference', submitted?.ref || 'GDR-G-2026-0000'],
                     ['Booking Status', 'Pending'],
                     ['Selected Guide', `${guide.name} (${guide.city})`],
-                    ['Meeting Location', form.meeting],
+                    ['Date & Travelers', `${formatRequestDate(submitted?.date || form.date)} - ${submitted?.travellers || form.travellers} Travelers`],
+                    ['Meeting Location', submitted?.meeting || form.meeting],
                   ].map(([label, value]) => (
                     <div key={label} className="flex justify-between gap-3">
                       <dt className="text-ink-soft">{label}</dt>

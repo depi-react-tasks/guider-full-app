@@ -3,6 +3,10 @@ export const bookingRequests = [
   {
     ref: 'GDR-G-2026-3912',
     type: 'guide',
+    slug: 'karim-mansour',
+    date: '2026-12-26',
+    travellers: '2',
+    duration: 'Full Day (8 Hours)',
     status: 'pending',
     title: 'Karim Mansour — Luxor Historical Tour',
     meta: 'Preferred Date: Dec 26, 2026 - Full Day (8 Hours) - 2 Travelers',
@@ -11,6 +15,11 @@ export const bookingRequests = [
   {
     ref: 'GDR-2026-8419',
     type: 'trip',
+    slug: 'nile-dahabiya-odyssey',
+    date: '2026-12-22',
+    travellers: '2',
+    duration: '4 Days / 3 Nights',
+    destination: 'Luxor to Aswan',
     status: 'pending',
     title: '4-Day Nile Dahabiya & Temple Odyssey',
     meta: 'Luxor to Aswan - Preferred Date: Dec 22, 2026 - 2 Travelers',
@@ -19,6 +28,10 @@ export const bookingRequests = [
   {
     ref: 'GDR-G-2026-3401',
     type: 'guide',
+    slug: 'salma-hassan',
+    date: '2027-01-10',
+    travellers: '2',
+    duration: 'Half Day (4 Hours)',
     status: 'accepted',
     title: 'Salma Hassan — Grand Egyptian Museum Tour',
     meta: 'Preferred Date: Jan 10, 2027 - Half Day (4 Hours) - 2 Travelers',
@@ -27,6 +40,10 @@ export const bookingRequests = [
   {
     ref: 'GDR-2026-7902',
     type: 'trip',
+    slug: 'giza-plateau-heritage',
+    date: '2027-01-14',
+    travellers: '2',
+    destination: 'Cairo & Giza',
     status: 'accepted',
     title: 'Giza Plateau & Grand Museum Heritage',
     meta: 'Cairo & Giza - Preferred Date: Jan 14, 2027 - 2 Travelers',
@@ -35,6 +52,10 @@ export const bookingRequests = [
   {
     ref: 'GDR-G-2026-2880',
     type: 'guide',
+    slug: 'tariq-al-jebali',
+    date: '2026-11-22',
+    travellers: '3',
+    duration: 'Full Day (8 Hours)',
     status: 'rejected',
     title: 'Tariq Al-Jebali — Sinai Mountain Trail',
     meta: 'Preferred Date: Nov 22, 2026 - Full Day (8 Hours) - 3 Travelers',
@@ -43,6 +64,10 @@ export const bookingRequests = [
   {
     ref: 'GDR-2026-7114',
     type: 'trip',
+    slug: 'white-desert-stargazing',
+    date: '2026-11-18',
+    travellers: '4',
+    destination: 'Farafra Oasis',
     status: 'rejected',
     title: 'White Desert & Bahariya Stargazing',
     meta: 'Farafra Oasis - Preferred Date: Nov 18, 2026 - 4 Travelers',
@@ -70,7 +95,7 @@ export const savedAiTrips = [
 ]
 
 export const wishlist = [
-  { type: 'destination', slug: 'karnak-temple', title: 'Karnak Temple Complex', meta: 'Luxor - Historical Sites', image: 'img/place-khan.jpg' },
+  { type: 'destination', slug: 'karnak-temple', title: 'Karnak Temple Complex', meta: 'Luxor - Historical Sites', image: 'img/place-karnak.jpg' },
   { type: 'destination', slug: 'siwa-salt-lakes', title: 'Siwa Salt Lakes', meta: 'Siwa Oasis - Hidden Gems', image: 'img/gem-siwa.jpg' },
   { type: 'guide', slug: 'karim-mansour', title: 'Karim Mansour', meta: 'Luxor - 12 Years Exp.', image: 'img/testimonial-sarah.jpg' },
 ]

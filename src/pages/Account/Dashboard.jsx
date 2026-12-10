@@ -4,7 +4,7 @@ import Footer from '../../components/Footer.jsx'
 import { StatusBadge, Breadcrumbs } from '../../components/ui.jsx'
 import { useAuth } from '../../lib/auth.jsx'
 import { bookingRequests, savedAiTrips, wishlist, contributions } from '../../data/bookings.js'
-import { getSavedDestinations, getGems } from '../../lib/demoStore.js'
+import { getSavedDestinations, getGems, getBookingRequests, formatRequestDate } from '../../lib/demoStore.js'
 
 const tabs = [
   { label: 'Overview', icon: 'dashboard', to: '/account' },
@@ -17,7 +17,8 @@ const tabs = [
 
 export default function Dashboard() {
   const { user, signOut } = useAuth()
-  const pending = bookingRequests.filter((item) => item.status === 'pending')
+  const pending = [...getBookingRequests(), ...bookingRequests].filter((item) => item.status === 'pending')
+  const recentRequest = pending[0]
   const savedHere = getSavedDestinations()
   const wishlistItems = [...savedHere, ...wishlist.filter((item) => !savedHere.some((saved) => saved.slug === item.slug))]
   const gemItems = getGems().map((gem) => ({
@@ -92,7 +93,11 @@ export default function Dashboard() {
               <h2 className="text-sm font-bold text-primary-ink">Recent Activity</h2>
               <ul className="mt-3 space-y-3 text-sm">
                 <li className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-ink-soft">Pending review - Guide Booking Request: Karim Mansour (Dec 26, 2026)</span>
+                  <span className="text-ink-soft">
+                    {recentRequest
+                      ? `Pending review - ${recentRequest.type === 'guide' ? 'Guide' : 'Trip'} Booking Request: ${recentRequest.title}${recentRequest.date ? ` (${formatRequestDate(recentRequest.date)})` : ''}`
+                      : 'No pending booking requests'}
+                  </span>
                   <Link to="/account/bookings" className="text-xs font-bold text-primary">View Details</Link>
                 </li>
                 <li className="flex flex-wrap items-center justify-between gap-2">

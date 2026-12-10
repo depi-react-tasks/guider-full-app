@@ -15,7 +15,7 @@ const days = [
 
 const places = [
   { name: 'Grand Egyptian Museum', tag: 'Museums • Giza', note: 'Matched to your Museums & Art interest.', img: 'img/place-giza.jpg' },
-  { name: 'Karnak Temple', tag: 'Historical • Luxor', note: 'Matched to your History & Culture interest.', img: 'img/place-khan.jpg' },
+  { name: 'Karnak Temple', tag: 'Historical • Luxor', note: 'Matched to your History & Culture interest.', img: 'img/place-karnak.jpg' },
   { name: 'Al-Darb Al-Ahmar', tag: 'Hidden Gem • Cairo', note: 'Matched to your Hidden Gems & Food interests.', img: 'img/place-islamic-cairo.jpg', gem: true },
 ]
 
