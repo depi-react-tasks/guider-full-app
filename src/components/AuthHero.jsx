@@ -1,7 +1,7 @@
 // Left-hand visual panel on the login, sign-up and password-recovery screens,
 // from the Stitch auth screens: navy panel, photo at 40% opacity, the
 // intended-destination badge, the headline, and the callout card at the foot.
-export default function AuthHero({ badge, title, subtitle, image = 'img/hero-nile.jpg', note }) {
+export default function AuthHero({ badge, title, subtitle, image = 'img/hero-nile-v2.jpg', note }) {
   const callout = note || {
     title: 'Seamless Redirect',
     text: 'After signing in, we’ll take you straight back to where you left off — whether you were saving a destination, booking a guide, or planning with AI.',

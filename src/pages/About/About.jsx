@@ -7,7 +7,7 @@ export default function About() {
   return (
     <div className="flex min-h-screen flex-col bg-surface">
       <Navbar />
-      <PageHero eyebrow="About Guider" title="Discover Beyond the Known" subtitle="Guider connects travelers with Egypt’s iconic landmarks, hidden gems, curated trips, and trusted local guides." image="img/hero-nile.jpg" />
+      <PageHero eyebrow="About Guider" title="Discover Beyond the Known" subtitle="Guider connects travelers with Egypt’s iconic landmarks, hidden gems, curated trips, and trusted local guides." image="img/hero-nile-v2.jpg" />
       <section className="container-page py-12">
         <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
           <div className="space-y-6 text-sm leading-relaxed text-ink-soft">

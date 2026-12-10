@@ -29,7 +29,7 @@ export const destinations = [
     category: 'Museums',
     tagline: 'Museums & Ancient Heritage',
     hiddenGem: false,
-    image: 'img/place-gem.jpg',
+    image: 'img/place-gem-v2.jpg',
     short: "Overlooking the Giza Pyramids, housing over 100,000 ancient Egyptian artifacts.",
     description:
       'Overlooking the Giza Pyramids, the Grand Egyptian Museum houses over 100,000 artifacts spanning prehistory through the Greco-Roman era, including the complete Tutankhamun collection displayed together for the first time.',
@@ -61,7 +61,7 @@ export const destinations = [
     category: 'Historical Sites',
     tagline: 'Historical Sites & Temples',
     hiddenGem: false,
-    image: 'img/place-karnak.jpg',
+    image: 'img/place-karnak-v2.jpg',
     short: 'Monumental open-air sanctuary of towering hypostyle columns and sacred lakes.',
     description:
       'The largest ancient religious site in the world, built over two thousand years. Its Great Hypostyle Hall holds 134 columns, and the sacred lake still reflects the sky at sunset.',
@@ -93,7 +93,7 @@ export const destinations = [
     category: 'Hidden Gems',
     tagline: 'Hidden Gem',
     hiddenGem: true,
-    image: 'img/gem-siwa.jpg',
+    image: 'img/gem-siwa-v2.jpg',
     short: 'Turquoise desert pools framed by salt crusts in Egypt’s tranquil western oasis.',
     description:
       'Float effortlessly in crystal-clear mineral pools framed by sunlit desert salt formations, an hour outside Siwa town, then watch the sun drop behind the Great Sand Sea.',
@@ -125,7 +125,7 @@ export const destinations = [
     category: 'Hidden Gems',
     tagline: 'Hidden Gem',
     hiddenGem: true,
-    image: 'img/place-tunis.jpg',
+    image: 'img/place-tunis-v2.jpg',
     short: 'An artisan pottery oasis overlooking Lake Qarun with palm-shaded studios and quiet desert trails.',
     description:
       'A hillside village of pottery workshops above Lake Qarun. Spend a morning in the studios, lunch on the terrace, then walk the desert ridge behind the village.',
@@ -157,7 +157,7 @@ export const destinations = [
     category: 'Hidden Gems',
     tagline: 'Hidden Gem',
     hiddenGem: true,
-    image: 'img/gem-nubian.jpg',
+    image: 'img/gem-nubian-v2.jpg',
     short: 'Vibrant Nubian architecture, warm hospitality, and Nile-side spice markets off the main route.',
     description:
       'A Nubian village on the west bank of the Nile, reached by boat. Painted houses, family kitchens, and a beach where the river runs clear and slow.',
@@ -189,7 +189,7 @@ export const destinations = [
     category: 'Historical Sites',
     tagline: 'Historical Sites & Old Cairo',
     hiddenGem: false,
-    image: 'img/place-islamic-cairo.jpg',
+    image: 'img/place-islamic-cairo-v2.jpg',
     short: 'A thousand years of minarets, madrasas and stone lanes behind the old city wall.',
     description:
       'The walled city built by the Fatimids in 969 AD. Mosques, madrasas and houses from every century since stand along a single walking route from Bab Zuweila to Bab El Nasr.',
@@ -221,7 +221,7 @@ export const destinations = [
     category: 'Cultural Experiences',
     tagline: 'Cultural Experience',
     hiddenGem: false,
-    image: 'img/place-khan.jpg',
+    image: 'img/place-khan-v2.jpg',
     short: 'The medieval bazaar of copper, lanterns and coffee at the end of Al-Muizz Street.',
     description:
       'A bazaar in use since the 14th century. Lantern shops, copper workshops, perfume sellers and the old coffeehouses around El Fishawy.',
@@ -253,7 +253,7 @@ export const destinations = [
     category: 'Beaches',
     tagline: 'Beaches & Diving',
     hiddenGem: false,
-    image: 'img/place-ras-mohammed.jpg',
+    image: 'img/place-ras-mohammed-v2.jpg',
     short: 'A protected reef at the tip of Sinai with coral walls and clear, calm water.',
     description:
       'Egypt’s oldest marine park, where the Gulf of Suez meets the Gulf of Aqaba. Coral walls, sharks in season, and shallow lagoons for snorkellers.',
@@ -285,7 +285,7 @@ export const destinations = [
     category: 'Nature',
     tagline: 'Nature & Desert',
     hiddenGem: false,
-    image: 'img/place-white-desert.jpg',
+    image: 'img/place-white-desert-v2.jpg',
     short: 'Chalk monoliths, Crystal Mountain and a sky of stars over the Farafra sands.',
     description:
       'Wind-carved chalk formations that look like mushrooms and tents, best seen at sunrise and sunset, with desert camps under a full sky of stars.',

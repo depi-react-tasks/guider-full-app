@@ -60,7 +60,7 @@ export default function Trips() {
         eyebrow="Trips"
         title="Find Your Next Unforgettable Journey"
         subtitle="Explore curated trips, discover new destinations, and find the perfect experience for your next adventure."
-        image="img/hero-nubian.jpg"
+        image="img/hero-nubian-v2.jpg"
       >
         <div className="flex w-full max-w-xl items-center gap-2 rounded-full bg-card p-2 shadow-hover">
           <span className="msym pl-2 text-ink-muted">search</span>

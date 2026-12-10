@@ -42,7 +42,7 @@ export default function Planner() {
         eyebrow="Guider AI Assistant"
         title="Let’s Plan Your Next Adventure"
         subtitle="Tell us what you love, where you want to go, and how you like to travel. Our AI will create a personalized itinerary just for you."
-        image="img/hero-nile.jpg"
+        image="img/hero-nile-v2.jpg"
       />
 
       <section className="container-page py-10">

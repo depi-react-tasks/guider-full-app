@@ -60,7 +60,7 @@ export default function Explore() {
         eyebrow="Explore"
         title="Discover Places Worth Exploring"
         subtitle="Explore Egypt’s iconic destinations, hidden gems, and unforgettable places."
-        image="img/hero-nile.jpg"
+        image="img/hero-nile-v2.jpg"
       >
         <div className="flex w-full max-w-2xl items-center gap-2 rounded-full bg-card p-2 shadow-hover">
           <span className="msym pl-2 text-ink-muted">search</span>

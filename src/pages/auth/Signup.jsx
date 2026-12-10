@@ -57,7 +57,7 @@ export default function Signup() {
 
       <main className="grid flex-1 grid-cols-1 lg:grid-cols-12">
         <AuthHero
-          image="img/gem-dahab.jpg"
+          image="img/gem-dahab-v2.jpg"
           badge="Free Traveler Account"
           title="Join the Guider Community"
           subtitle="Create your account and start discovering destinations, planning trips, and sharing hidden gems."

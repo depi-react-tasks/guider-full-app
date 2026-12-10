@@ -38,7 +38,7 @@ export default function GuideProfile() {
       </div>
 
       <section className="relative mt-4 overflow-hidden bg-deep">
-        <img src="img/hero-nubian.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
+        <img src="img/hero-nubian-v2.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
         <div className="absolute inset-0 bg-gradient-to-r from-deep/95 via-deep/70 to-deep/30" />
         <div className="container-page relative flex flex-wrap items-end gap-6 py-12 text-white">
           {guide.image ? (

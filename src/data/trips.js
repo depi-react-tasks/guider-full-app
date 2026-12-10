@@ -20,7 +20,7 @@ export const trips = [
     duration: '4 Days',
     durationLong: '4 Days / 3 Nights',
     price: 680,
-    image: 'img/hero-nile.jpg',
+    image: 'img/hero-nile-v2.jpg',
     short: 'Sail the Nile by traditional wooden boat with guided visits to Karnak, Edfu, and Philae.',
     overview:
       'Step aboard an intimate wooden dahabiya and glide along the Nile between Luxor and Aswan at the pace of the wind. Designed for travelers who prefer unhurried exploration, this four-day journey pairs private Egyptologist-led visits to iconic Upper Egyptian temples with quiet evenings anchored beside Nile islands.',
@@ -52,7 +52,7 @@ export const trips = [
     duration: '2 Days',
     durationLong: '2 Days / 1 Night',
     price: 240,
-    image: 'img/place-giza.jpg',
+    image: 'img/place-giza-v2.jpg',
     short: 'Explore the Great Pyramids, Sphinx, and Old Cairo bazaars with a certified Egyptologist.',
     overview:
       'Two unhurried days across the Giza plateau and the Grand Egyptian Museum, with a certified Egyptologist, plus an evening walk through the bazaars of Old Cairo.',
@@ -77,7 +77,7 @@ export const trips = [
     duration: '3 Days',
     durationLong: '3 Days / 2 Nights',
     price: 390,
-    image: 'img/place-white-desert.jpg',
+    image: 'img/place-white-desert-v2.jpg',
     short: '4x4 desert expedition across chalk monoliths, Crystal Mountain, and Bedouin campfires.',
     overview:
       'A 4x4 crossing of the Western Desert from Bahariya to the White Desert, with two nights under the stars and a Bedouin cook at camp.',
@@ -103,7 +103,7 @@ export const trips = [
     duration: '5 Days',
     durationLong: '5 Days / 4 Nights',
     price: 610,
-    image: 'img/gem-siwa.jpg',
+    image: 'img/gem-siwa-v2.jpg',
     short: 'Salt lakes, palm groves and the Great Sand Sea, at the pace of an oasis.',
     overview:
       'Five slow days in Siwa: salt lakes, the Temple of the Oracle, palm-grove walks and a night in the Great Sand Sea.',
@@ -131,7 +131,7 @@ export const trips = [
     duration: '3 Days',
     durationLong: '3 Days / 2 Nights',
     price: 340,
-    image: 'img/place-marsa-alam.jpg',
+    image: 'img/place-marsa-alam-v2.jpg',
     short: 'Shore diving at the Blue Hole, Bedouin dinners and a slow day on the lagoon.',
     overview:
       'Three days on the Gulf of Aqaba: two guided shore dives, a Bedouin dinner in the desert and an easy day at the lagoon.',
@@ -157,7 +157,7 @@ export const trips = [
     duration: '1 Day',
     durationLong: '1 Day',
     price: 120,
-    image: 'img/place-coptic-cairo.jpg',
+    image: 'img/place-coptic-cairo-v2.jpg',
     short: 'A quiet day through Coptic Cairo, the Hanging Church and the cave churches of Mokattam.',
     overview:
       'One day across the churches of old Babylon, the Hanging Church and the Cave Church in Mokattam with a guide who works with the community there.',

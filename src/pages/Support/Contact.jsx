@@ -26,7 +26,7 @@ export default function Contact() {
   return (
     <div className="flex min-h-screen flex-col bg-surface">
       <Navbar />
-      <PageHero eyebrow="Support" title="How Can We Help You?" subtitle="Have a question or need assistance? Send us a message and our team will get back to you." image="img/hero-cairo.jpg" />
+      <PageHero eyebrow="Support" title="How Can We Help You?" subtitle="Have a question or need assistance? Send us a message and our team will get back to you." image="img/hero-cairo-v2.jpg" />
 
       <section className="container-page grid gap-8 py-10 lg:grid-cols-[1fr_320px]">
         {sent ? (

@@ -14,9 +14,9 @@ const days = [
 ]
 
 const places = [
-  { name: 'Grand Egyptian Museum', tag: 'Museums • Giza', note: 'Matched to your Museums & Art interest.', img: 'img/place-giza.jpg' },
-  { name: 'Karnak Temple', tag: 'Historical • Luxor', note: 'Matched to your History & Culture interest.', img: 'img/place-karnak.jpg' },
-  { name: 'Al-Darb Al-Ahmar', tag: 'Hidden Gem • Cairo', note: 'Matched to your Hidden Gems & Food interests.', img: 'img/place-islamic-cairo.jpg', gem: true },
+  { name: 'Grand Egyptian Museum', tag: 'Museums • Giza', note: 'Matched to your Museums & Art interest.', img: 'img/place-giza-v2.jpg' },
+  { name: 'Karnak Temple', tag: 'Historical • Luxor', note: 'Matched to your History & Culture interest.', img: 'img/place-karnak-v2.jpg' },
+  { name: 'Al-Darb Al-Ahmar', tag: 'Hidden Gem • Cairo', note: 'Matched to your Hidden Gems & Food interests.', img: 'img/place-islamic-cairo-v2.jpg', gem: true },
 ]
 
 const budget = [
@@ -70,7 +70,7 @@ export default function Itinerary() {
 
         <section className="card grid grid-cols-12 items-center gap-6 p-6">
           <div className="col-span-12 overflow-hidden rounded-lg bg-surface-low md:col-span-4">
-            <img src="img/hero-cairo.jpg" alt="Cairo skyline" className="aspect-[4/3] w-full object-cover" />
+            <img src="img/hero-cairo-v2.jpg" alt="Cairo skyline" className="aspect-[4/3] w-full object-cover" />
           </div>
           <div className="col-span-12 flex flex-col gap-4 md:col-span-8">
             <p className="text-base text-ink-soft">
