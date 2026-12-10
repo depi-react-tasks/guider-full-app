@@ -1,0 +1,198 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #FBF9F6;
+  --foreground: #1B1C1A;
+  color-scheme: light;
+
+  --brand-primary: #006B5A;
+  --brand-primary-ink: #002425;
+  --brand-primary-container: #86F3D8;
+  --brand-secondary: #14967F;
+  --brand-deep: #0B3B3C;
+  --brand-footer: #0B4044;
+  --brand-gold: #F4B446;
+  --brand-surface: #FBF9F6;
+  --brand-card: #FFFFFF;
+  --brand-muted: #F5F3F0;
+  --brand-muted2: #EFEEEB;
+  --brand-ink: #1B1C1A;
+  --brand-ink-soft: #404848;
+  --brand-ink-muted: #7AA5A6;
+  --brand-outline: #C0C8C8;
+  --brand-danger: #BA1A1A;
+
+  --icon-stroke: 2;
+  --icon-stroke-strong: 2.25;
+
+  --shadow-brand: 0 4px 6px -1px rgba(0, 107, 90, 0.2);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+
+  --radius: 0.75rem;
+  --card: #FFFFFF;
+  --card-foreground: #1B1C1A;
+  --popover: #FFFFFF;
+  --popover-foreground: #1B1C1A;
+  --primary: #006B5A;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F5F3F0;
+  --secondary-foreground: #1B1C1A;
+  --muted: #F5F3F0;
+  --muted-foreground: #7AA5A6;
+  --accent: #86F3D8;
+  --accent-foreground: #002425;
+  --destructive: #BA1A1A;
+  --border: #EFEEEB;
+  --input: #C0C8C8;
+  --ring: #006B5A;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-script: var(--font-caveat), cursive;
+
+  --color-primary-ink: var(--brand-primary-ink);
+  --color-primary-container: var(--brand-primary-container);
+  --color-teal: var(--brand-secondary);
+  --color-deep: var(--brand-deep);
+  --color-footer: var(--brand-footer);
+  --color-gold: var(--brand-gold);
+  --color-surface: var(--brand-surface);
+  --color-muted2: var(--brand-muted2);
+  --color-ink: var(--brand-ink);
+  --color-ink-soft: var(--brand-ink-soft);
+  --color-ink-muted: var(--brand-ink-muted);
+  --color-outline: var(--brand-outline);
+  --color-danger: var(--brand-danger);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+@layer utilities {
+  .icon { width: 1.25rem; height: 1.25rem; flex-shrink: 0; stroke-width: var(--icon-stroke); }
+  .icon-sm { width: 1rem; height: 1rem; }
+  .icon-lg { width: 1.5rem; height: 1.5rem; }
+  .icon-xl { width: 2rem; height: 2rem; }
+  .icon-strong { stroke-width: var(--icon-stroke-strong); }
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px var(--background) inset !important;
+    -webkit-text-fill-color: var(--foreground) !important;
+    transition: background-color 99999s ease-in-out 0s, color 99999s ease-in-out 0s;
+  }
+  input[type='password']::-ms-reveal,
+  input[type='password']::-ms-clear { display: none; }
+}
+
+/* ------------------------------------------------------------------
+   Fonts behind the --font-sans / --font-script tokens above.
+   The team app sets --font-jakarta and --font-caveat from next/font;
+   this copy loads the same two families from Google Fonts in index.html.
+   If you paste this file into the team app, drop these two lines.
+   ------------------------------------------------------------------ */
+:root {
+  --font-jakarta: 'Plus Jakarta Sans';
+  --font-caveat: 'Caveat';
+}
+
+/* Shadows from the design system, so the pages can use shadow-card,
+   shadow-hover and shadow-brand like any other Tailwind class. */
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+@utility shadow-hover {
+  box-shadow: var(--shadow-hover);
+}
+@utility shadow-brand {
+  box-shadow: var(--shadow-brand);
+}
+
+/* Shared pieces reused across the pages */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-6;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-ink;
+    box-shadow: var(--shadow-brand);
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 rounded-full border border-outline bg-card px-4 py-2 text-sm font-semibold text-primary-ink transition hover:border-primary hover:text-primary;
+  }
+  .btn-soft {
+    @apply inline-flex items-center gap-2 rounded-lg bg-muted px-4 py-2 text-sm font-bold text-ink transition hover:bg-muted2;
+  }
+  .card {
+    @apply rounded-xl border border-muted2 bg-card;
+    box-shadow: var(--shadow-card);
+  }
+  .input {
+    @apply w-full rounded-lg border border-outline bg-card px-4 py-3 text-base text-ink outline-none transition placeholder:text-ink-muted focus:border-primary;
+  }
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.12em];
+  }
+
+  /* Material Symbols icon helper */
+  .msym {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+  }
+  .msym-fill {
+    font-variation-settings: 'FILL' 1;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
