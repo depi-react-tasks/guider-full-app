@@ -18,7 +18,7 @@ export default function Home() {
       <Navbar />
 
       {/* Hero — photo over navy, sand pill, display headline, search card */}
-      <section className="relative overflow-hidden bg-primary text-white">
+      <section className="relative overflow-hidden bg-deep text-white">
         <img src="img/hero-nile.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
         <div className="container-page relative z-10 flex flex-col gap-6 py-12 md:py-16">
           <div className="flex max-w-2xl flex-col gap-4">

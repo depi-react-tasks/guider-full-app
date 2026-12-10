@@ -3,7 +3,7 @@
 // badge, the headline, and the "Seamless Redirect" note.
 export default function AuthHero({ badge, title, subtitle, image = 'img/hero-nile.jpg' }) {
   return (
-    <section className="relative flex min-h-[280px] flex-col justify-between overflow-hidden bg-primary p-6 text-white lg:col-span-6 lg:min-h-screen lg:p-10">
+    <section className="relative flex min-h-[280px] flex-col justify-between overflow-hidden bg-deep p-6 text-white lg:col-span-6 lg:min-h-screen lg:p-10">
       <img src={image} alt="Felucca sailboats on the Nile at golden hour" className="absolute inset-0 h-full w-full object-cover opacity-40" />
 
       <div className="relative z-10 flex max-w-md flex-col gap-4 pt-2 lg:pt-4">

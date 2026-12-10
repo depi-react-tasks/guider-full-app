@@ -41,7 +41,13 @@ export default function GuideProfile() {
         <img src="img/hero-nubian.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
         <div className="absolute inset-0 bg-gradient-to-r from-deep/95 via-deep/70 to-deep/30" />
         <div className="container-page relative flex flex-wrap items-end gap-6 py-12 text-white">
-          <img src={guide.image} alt={guide.name} className="h-24 w-24 rounded-2xl object-cover ring-4 ring-white/20" />
+          {guide.image ? (
+            <img src={guide.image} alt={guide.name} className="h-24 w-24 rounded-2xl object-cover ring-4 ring-white/20" />
+          ) : (
+            <span className="flex h-24 w-24 items-center justify-center rounded-2xl bg-white/10 font-headline text-2xl font-semibold text-white ring-4 ring-white/20">
+              {guide.name.split(' ').map((part) => part[0]).slice(0, 2).join('')}
+            </span>
+          )}
           <div>
             <span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold">{guide.specialization}</span>
             <h1 className="mt-2 text-3xl font-bold md:text-4xl">{guide.name}</h1>

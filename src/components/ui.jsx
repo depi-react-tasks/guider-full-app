@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 
 export function PageHero({ eyebrow, title, subtitle, image, children, align = 'left' }) {
   return (
-    <section className="relative overflow-hidden bg-primary text-white">
+    <section className="relative overflow-hidden bg-deep text-white">
       {image && <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />}
       <div className={`container-page relative z-10 flex flex-col gap-3 py-12 md:py-16 ${align === 'center' ? 'items-center text-center' : ''}`}>
         {eyebrow && (

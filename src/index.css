@@ -131,6 +131,61 @@
   --radius-4xl: 30px;
 }
 
+
+/* Dark theme tokens from the same Stitch design system (dark-* set). */
+.dark {
+  color-scheme: dark;
+  --background: #0B131E;
+  --foreground: #F1F4F8;
+
+  --brand-primary: #5B9BD5;
+  --brand-primary-ink: #D6E8FF;
+  --brand-primary-container: #18334E;
+  --brand-on-primary-container: #D6E8FF;
+  --brand-secondary: #4CC3D9;
+  --brand-secondary-container: #113B45;
+  --brand-on-secondary-container: #C8F3FB;
+  --brand-gold: #E2B76E;
+  --brand-on-gold: #241600;
+  --brand-gold-container: #3D2B10;
+  --brand-on-gold-container: #FFE8C2;
+  --brand-success: #4ADE80;
+  --brand-success-container: #123D26;
+  --brand-on-success-container: #BBF7D0;
+  --brand-pending: #FBBF24;
+  --brand-pending-container: #3E2908;
+  --brand-on-pending-container: #FDE68A;
+  --brand-danger: #F87171;
+  --brand-error-container: #4C1111;
+  --brand-on-error-container: #FECACA;
+  --brand-surface: #0B131E;
+  --brand-card: #111B29;
+  --brand-muted: #182435;
+  --brand-muted2: #202E42;
+  --brand-ink: #F1F4F8;
+  --brand-ink-soft: #A8B3C2;
+  --brand-ink-muted: #8A97A8;
+  --brand-outline: #2B3A4E;
+  --brand-deep: #0B131E;
+  --brand-footer: #0B131E;
+
+  --card: #111B29;
+  --card-foreground: #F1F4F8;
+  --popover: #111B29;
+  --popover-foreground: #F1F4F8;
+  --primary: #5B9BD5;
+  --primary-foreground: #061626;
+  --secondary: #182435;
+  --secondary-foreground: #F1F4F8;
+  --muted: #182435;
+  --muted-foreground: #A8B3C2;
+  --accent: #E2B76E;
+  --accent-foreground: #241600;
+  --border: #202E42;
+  --input: #2B3A4E;
+  --ring: #5B9BD5;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

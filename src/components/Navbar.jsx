@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth.jsx'
+import { currentTheme, toggleTheme } from '../lib/theme.js'
 
 const links = [
   { label: 'Home', to: '/home' },
@@ -17,6 +18,7 @@ export default function Navbar() {
   const { pathname } = useLocation()
   const { loggedIn, user } = useAuth()
   const [open, setOpen] = useState(false)
+  const [theme, setTheme] = useState(() => currentTheme())
   const navigate = useNavigate()
 
   const isActive = (to) => pathname === to || pathname.startsWith(`${to}/`)
@@ -47,6 +49,14 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2.5 lg:flex">
+          <button
+            type="button"
+            onClick={() => setTheme(toggleTheme())}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-outline text-ink-soft transition hover:bg-surface-low"
+          >
+            <span className="msym text-[20px]">{theme === 'dark' ? 'light_mode' : 'dark_mode'}</span>
+          </button>
           {loggedIn ? (
             <Link
               to="/account"
@@ -95,6 +105,14 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
+            <button
+              type="button"
+              onClick={() => setTheme(toggleTheme())}
+              className="mt-2 flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold text-ink-soft hover:bg-surface-low"
+            >
+              <span className="msym text-[20px]">{theme === 'dark' ? 'light_mode' : 'dark_mode'}</span>
+              {theme === 'dark' ? 'Light theme' : 'Dark theme'}
+            </button>
             <div className="mt-2 flex flex-col gap-2 border-t border-outline pt-3">
               {loggedIn ? (
                 <Link to="/account" onClick={() => setOpen(false)} className="btn-primary justify-center">

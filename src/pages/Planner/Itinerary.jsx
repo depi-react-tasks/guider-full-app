@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import Navbar from '../../components/Navbar.jsx'
 import Footer from '../../components/Footer.jsx'
+import TripAssistant from '../../components/TripAssistant.jsx'
 import { useAuth } from '../../lib/auth.jsx'
 
 const days = [
@@ -27,16 +28,10 @@ export default function Itinerary() {
   const travellers = params.get('travellers') || '2'
   const [active, setActive] = useState(1)
   const [saved, setSaved] = useState(false)
-  const [chatOpen, setChatOpen] = useState(false)
-  const [messages, setMessages] = useState([
-    { from: 'ai', text: 'Your trip is ready. What would you like to change?' },
-  ])
-  const [draft, setDraft] = useState('')
 
-  const send = () => {
-    if (!draft.trim()) return
-    setMessages((list) => [...list, { from: 'me', text: draft }, { from: 'ai', text: 'Done. I rebuilt that day around your note and kept the rest of the plan as it was.' }])
-    setDraft('')
+  const openAssistant = () => {
+    const node = document.getElementById('trip-assistant')
+    if (node) node.scrollIntoView({ behavior: 'smooth', block: 'center' })
   }
 
   return (
@@ -48,7 +43,7 @@ export default function Itinerary() {
           <h1 className="mt-2 text-3xl font-bold md:text-4xl">Your Personalized Trip Is Ready!</h1>
           <p className="mt-2 text-sm text-white/80">5 Days exploring {cities.split(',').join(' & ')}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <button type="button" onClick={() => setChatOpen(true)} className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold backdrop-blur">
+            <button type="button" onClick={openAssistant} className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold backdrop-blur">
               <span className="msym text-[18px]">chat</span> Edit with AI
             </button>
             <button type="button" onClick={() => setSaved(true)} className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold backdrop-blur">
@@ -139,33 +134,11 @@ export default function Itinerary() {
             <div className="mt-3 flex h-32 items-center justify-center rounded-xl bg-muted text-xs text-ink-soft">Map preview</div>
             <p className="mt-2 text-xs text-ink-soft">3 pins across {cities.split(',').join(' and ')}.</p>
           </div>
+
+          <TripAssistant trip={{ cities: cities.split(',').join(' & '), travellers }} />
         </aside>
       </section>
 
-      {chatOpen && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center">
-          <div className="card w-full max-w-md p-5">
-            <div className="flex items-center justify-between">
-              <h3 className="flex items-center gap-2 text-sm font-bold text-primary-ink"><span className="msym text-primary">auto_awesome</span> AI Trip Assistant</h3>
-              <button type="button" onClick={() => setChatOpen(false)} aria-label="Close" className="rounded-full p-1 hover:bg-muted"><span className="msym text-ink-soft">close</span></button>
-            </div>
-            <div className="mt-3 max-h-64 space-y-2 overflow-y-auto">
-              {messages.map((message, index) => (
-                <p key={index} className={message.from === 'ai' ? 'rounded-2xl bg-muted p-3 text-sm text-ink' : 'rounded-2xl bg-primary p-3 text-sm text-white'}>{message.text}</p>
-              ))}
-            </div>
-            <div className="mt-3 flex gap-2">
-              <input value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Ask for a change..." className="input py-2 text-sm" />
-              <button type="button" onClick={send} className="btn-primary px-4 py-2"><span className="msym text-[18px]">send</span></button>
-            </div>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {['Make it more budget-friendly', 'Add hidden gems', 'Change Day 2'].map((chip) => (
-                <button key={chip} type="button" onClick={() => setDraft(chip)} className="rounded-full border border-outline px-3 py-1 text-xs font-semibold text-ink-soft">{chip}</button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
       <Footer />
     </div>
   )
