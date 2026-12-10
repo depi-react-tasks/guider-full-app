@@ -47,7 +47,7 @@ export default function Signup() {
     setTimeout(() => {
       signIn({ name: form.name, email: form.email })
       setDone(true)
-      setTimeout(() => navigate(next, { replace: true }), 1400)
+      setTimeout(() => navigate(next, { replace: true }), 2600)
     }, 500)
   }
 

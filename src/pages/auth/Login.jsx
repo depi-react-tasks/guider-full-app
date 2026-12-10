@@ -30,7 +30,7 @@ export default function Login() {
     setTimeout(() => {
       signIn({ name: 'Nadia El-Masry', email })
       setDone(true)
-      setTimeout(() => navigate(next, { replace: true }), 1400)
+      setTimeout(() => navigate(next, { replace: true }), 2600)
     }, 500)
   }
 
