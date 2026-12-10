@@ -33,7 +33,7 @@ export default function Login() {
 
   return (
     <div className="flex min-h-screen flex-col bg-surface">
-      <AuthHeader mode="login" />
+      <AuthHeader mode="login" next={next} />
 
       <main className="grid flex-1 grid-cols-1 lg:grid-cols-12">
         <AuthHero

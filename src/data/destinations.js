@@ -29,7 +29,7 @@ export const destinations = [
     category: 'Museums',
     tagline: 'Museums & Ancient Heritage',
     hiddenGem: false,
-    image: 'img/stitch/grand-egyptian-museum-in-giza.jpg',
+    image: 'img/place-giza.jpg',
     short: "Overlooking the Giza Pyramids, housing over 100,000 ancient Egyptian artifacts.",
     description:
       'Overlooking the Giza Pyramids, the Grand Egyptian Museum houses over 100,000 artifacts spanning prehistory through the Greco-Roman era, including the complete Tutankhamun collection displayed together for the first time.',
@@ -61,7 +61,7 @@ export const destinations = [
     category: 'Historical Sites',
     tagline: 'Historical Sites & Temples',
     hiddenGem: false,
-    image: 'img/stitch/karnak-temple-complex-in-luxor.jpg',
+    image: 'img/place-khan.jpg',
     short: 'Monumental open-air sanctuary of towering hypostyle columns and sacred lakes.',
     description:
       'The largest ancient religious site in the world, built over two thousand years. Its Great Hypostyle Hall holds 134 columns, and the sacred lake still reflects the sky at sunset.',
@@ -93,7 +93,7 @@ export const destinations = [
     category: 'Hidden Gems',
     tagline: 'Hidden Gem',
     hiddenGem: true,
-    image: 'img/stitch/siwa-salt-lakes-in-western-desert.jpg',
+    image: 'img/gem-siwa.jpg',
     short: 'Turquoise desert pools framed by salt crusts in Egypt’s tranquil western oasis.',
     description:
       'Float effortlessly in crystal-clear mineral pools framed by sunlit desert salt formations, an hour outside Siwa town, then watch the sun drop behind the Great Sand Sea.',
@@ -125,7 +125,7 @@ export const destinations = [
     category: 'Hidden Gems',
     tagline: 'Hidden Gem',
     hiddenGem: true,
-    image: 'img/stitch/mud-brick-pottery-houses-in-tunis-villag.jpg',
+    image: 'img/gem-fayoum.jpg',
     short: 'An artisan pottery oasis overlooking Lake Qarun with palm-shaded studios and quiet desert trails.',
     description:
       'A hillside village of pottery workshops above Lake Qarun. Spend a morning in the studios, lunch on the terrace, then walk the desert ridge behind the village.',
@@ -157,7 +157,7 @@ export const destinations = [
     category: 'Hidden Gems',
     tagline: 'Hidden Gem',
     hiddenGem: true,
-    image: 'img/stitch/colorful-hand-painted-nubian-village-hou.jpg',
+    image: 'img/gem-nubian.jpg',
     short: 'Vibrant Nubian architecture, warm hospitality, and Nile-side spice markets off the main route.',
     description:
       'A Nubian village on the west bank of the Nile, reached by boat. Painted houses, family kitchens, and a beach where the river runs clear and slow.',
@@ -253,7 +253,7 @@ export const destinations = [
     category: 'Beaches',
     tagline: 'Beaches & Diving',
     hiddenGem: false,
-    image: 'img/stitch/ras-um-sid-bay-in-sharm-el-sheikh.jpg',
+    image: 'img/place-marsa-alam.jpg',
     short: 'A protected reef at the tip of Sinai with coral walls and clear, calm water.',
     description:
       'Egypt’s oldest marine park, where the Gulf of Suez meets the Gulf of Aqaba. Coral walls, sharks in season, and shallow lagoons for snorkellers.',
@@ -285,7 +285,7 @@ export const destinations = [
     category: 'Nature',
     tagline: 'Nature & Desert',
     hiddenGem: false,
-    image: 'img/stitch/white-desert-national-park-in-farafra.jpg',
+    image: 'img/gem-dahab.jpg',
     short: 'Chalk monoliths, Crystal Mountain and a sky of stars over the Farafra sands.',
     description:
       'Wind-carved chalk formations that look like mushrooms and tents, best seen at sunrise and sunset, with desert camps under a full sky of stars.',

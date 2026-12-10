@@ -19,7 +19,7 @@ export default function Home() {
 
       {/* Hero — photo over navy, sand pill, display headline, search card */}
       <section className="relative overflow-hidden bg-primary text-white">
-        <img src="img/stitch/sunset-feluccas-sailing-along-the-nile-i.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
+        <img src="img/hero-nile.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
         <div className="container-page relative z-10 flex flex-col gap-6 py-12 md:py-16">
           <div className="flex max-w-2xl flex-col gap-4">
             <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-gold px-3 py-1 text-xs font-semibold text-on-gold">

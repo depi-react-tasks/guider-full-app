@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom'
 
 // The small header the Stitch auth screens use: logo, "Continue Browsing as
 // Guest" and "Create an Account" (sign-up swaps the last one for Log In).
-export default function AuthHeader({ mode = 'login' }) {
+export default function AuthHeader({ mode = 'login', next }) {
+  const suffix = next ? `?next=${encodeURIComponent(next)}` : ''
   return (
     <header className="border-b border-outline bg-card">
       <div className="container-page flex h-16 items-center justify-between gap-3">
@@ -16,11 +17,11 @@ export default function AuthHeader({ mode = 'login' }) {
             <span className="hidden sm:inline">Continue Browsing as Guest</span>
           </Link>
           {mode === 'login' ? (
-            <Link to="/signup" className="btn-outline px-4 py-2">
+            <Link to={`/signup${suffix}`} className="btn-outline px-4 py-2">
               Create an Account
             </Link>
           ) : (
-            <Link to="/login" className="btn-outline px-4 py-2">
+            <Link to={`/login${suffix}`} className="btn-outline px-4 py-2">
               Log In
             </Link>
           )}

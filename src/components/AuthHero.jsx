@@ -1,7 +1,7 @@
 // Left-hand visual panel on the login and sign-up screens, from the Stitch
 // auth screens: navy panel, photo at 40% opacity, the intended-destination
 // badge, the headline, and the "Seamless Redirect" note.
-export default function AuthHero({ badge, title, subtitle, image = 'img/stitch/sunset-feluccas-sailing-along-the-nile-i.jpg' }) {
+export default function AuthHero({ badge, title, subtitle, image = 'img/hero-nile.jpg' }) {
   return (
     <section className="relative flex min-h-[280px] flex-col justify-between overflow-hidden bg-primary p-6 text-white lg:col-span-6 lg:min-h-screen lg:p-10">
       <img src={image} alt="Felucca sailboats on the Nile at golden hour" className="absolute inset-0 h-full w-full object-cover opacity-40" />

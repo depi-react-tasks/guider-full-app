@@ -37,11 +37,11 @@ export default function Signup() {
 
   return (
     <div className="flex min-h-screen flex-col bg-surface">
-      <AuthHeader mode="signup" />
+      <AuthHeader mode="signup" next={next} />
 
       <main className="grid flex-1 grid-cols-1 lg:grid-cols-12">
         <AuthHero
-          image="img/stitch/white-desert-national-park-in-farafra.jpg"
+          image="img/gem-dahab.jpg"
           badge={`Intended Destination: ${intendedDestination(next)}`}
           title="Create Your Guider Account"
           subtitle="Save destinations, request trips and guides, and keep every AI itinerary in one place."
