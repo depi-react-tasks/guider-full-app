@@ -7,9 +7,7 @@ export default function AuthHeader({ mode = 'login' }) {
     <header className="border-b border-outline bg-card">
       <div className="container-page flex h-16 items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-white">
-            <span className="msym text-[22px]">explore</span>
-          </span>
+          <img src="img/logo-mark.png" alt="Guider logo" className="h-9 w-auto" />
           <span className="font-headline text-xl font-semibold text-primary">Guider</span>
         </Link>
         <div className="flex items-center gap-4">
