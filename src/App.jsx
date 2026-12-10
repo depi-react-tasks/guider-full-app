@@ -10,6 +10,7 @@ import GuideProfile from './pages/Guides/GuideProfile.jsx'
 import GuideBooking from './pages/Guides/GuideBooking.jsx'
 import Planner from './pages/Planner/Planner.jsx'
 import Itinerary from './pages/Planner/Itinerary.jsx'
+import PlanBooking from './pages/Planner/PlanBooking.jsx'
 import Dashboard from './pages/Account/Dashboard.jsx'
 import SavedTrips from './pages/Account/SavedTrips.jsx'
 import Wishlist from './pages/Account/Wishlist.jsx'
@@ -48,12 +49,13 @@ export default function App() {
       <Route path="/explore/:slug" element={<DestinationDetails />} />
       <Route path="/trips" element={<Trips />} />
       <Route path="/trips/:slug" element={<TripDetails />} />
-      <Route path="/trips/:slug/book" element={<BookingRequest />} />
+      <Route path="/trips/:slug/book" element={<RequireAuth><BookingRequest /></RequireAuth>} />
       <Route path="/guides" element={<Guides />} />
       <Route path="/guides/:slug" element={<GuideProfile />} />
-      <Route path="/guides/:slug/book" element={<GuideBooking />} />
-      <Route path="/planner" element={<Planner />} />
-      <Route path="/planner/itinerary" element={<Itinerary />} />
+      <Route path="/guides/:slug/book" element={<RequireAuth><GuideBooking /></RequireAuth>} />
+      <Route path="/planner" element={<RequireAuth><Planner /></RequireAuth>} />
+      <Route path="/planner/itinerary" element={<RequireAuth><Itinerary /></RequireAuth>} />
+      <Route path="/planner/book" element={<RequireAuth><PlanBooking /></RequireAuth>} />
       <Route path="/account" element={<RequireAuth><Dashboard /></RequireAuth>} />
       <Route path="/account/trips" element={<RequireAuth><SavedTrips /></RequireAuth>} />
       <Route path="/account/wishlist" element={<RequireAuth><Wishlist /></RequireAuth>} />

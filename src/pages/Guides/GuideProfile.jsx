@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import Navbar from '../../components/Navbar.jsx'
 import Footer from '../../components/Footer.jsx'
 import { Breadcrumbs } from '../../components/ui.jsx'
@@ -12,8 +12,10 @@ export default function GuideProfile() {
   const navigate = useNavigate()
   const { loggedIn } = useAuth()
   const guide = findGuide(slug)
-  const [showContact, setShowContact] = useState(false)
-  const [saved, setSaved] = useState(false)
+  const [params] = useSearchParams()
+  // Coming back from sign-in: finish whatever the guest tapped first.
+  const [showContact, setShowContact] = useState(params.get('contact') === '1')
+  const [saved, setSaved] = useState(params.get('save') === '1')
 
   if (!guide) {
     return (
@@ -29,6 +31,7 @@ export default function GuideProfile() {
   }
 
   const bookPath = `/guides/${guide.slug}/book`
+  const profilePath = `/guides/${guide.slug}`
   const first = guide.name.split(' ')[0]
 
   return (
@@ -59,7 +62,15 @@ export default function GuideProfile() {
             <p className="mt-1 text-sm text-white/80">{guide.city}, Egypt - Languages: {guide.languages.join(', ')}</p>
           </div>
           <div className="ml-auto flex flex-wrap gap-2">
-            <button type="button" onClick={() => setShowContact(true)} className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold backdrop-blur">
+            <button
+              type="button"
+              onClick={() =>
+                loggedIn
+                  ? setShowContact(true)
+                  : navigate(`/login?next=${encodeURIComponent(`${profilePath}?contact=1`)}`)
+              }
+              className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold backdrop-blur"
+            >
               <span className="msym text-[18px]">mail</span> Contact Guide
             </button>
             <button type="button" onClick={() => (loggedIn ? navigate(bookPath) : navigate(`/login?next=${encodeURIComponent(bookPath)}`))} className="btn-primary">
@@ -140,7 +151,15 @@ export default function GuideProfile() {
           <button type="button" onClick={() => (loggedIn ? navigate(bookPath) : navigate(`/login?next=${encodeURIComponent(bookPath)}`))} className="btn-primary mt-4 w-full justify-center">
             Book This Guide
           </button>
-          <button type="button" onClick={() => setSaved(!saved)} className="btn-outline mt-2 w-full justify-center">
+          <button
+            type="button"
+            onClick={() =>
+              loggedIn
+                ? setSaved(!saved)
+                : navigate(`/login?next=${encodeURIComponent(`${profilePath}?save=1`)}`)
+            }
+            className="btn-outline mt-2 w-full justify-center"
+          >
             <span className={`msym text-[18px] ${saved ? 'msym-fill' : ''}`}>favorite</span> {saved ? 'Saved' : 'Save Guide'}
           </button>
           <p className="mt-3 flex items-start gap-1 text-[11px] text-ink-soft">

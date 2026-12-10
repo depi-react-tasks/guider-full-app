@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams, useNavigate } from 'react-router-dom'
 import Navbar from '../../components/Navbar.jsx'
 import Footer from '../../components/Footer.jsx'
 import TripAssistant from '../../components/TripAssistant.jsx'
@@ -27,10 +27,22 @@ const budget = [
   ['Other Expenses', '$80'],
 ]
 
+const shortDate = (iso) => {
+  if (!iso) return ''
+  const [year, month, day] = String(iso).split('-').map(Number)
+  if (!year || !month || !day) return iso
+  return new Date(year, month - 1, day).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+}
+
 export default function Itinerary() {
   const [params] = useSearchParams()
+  const navigate = useNavigate()
   const cities = params.get('cities') || 'Cairo,Luxor'
   const travellers = params.get('travellers') || '2'
+  const start = params.get('start') || ''
+  const end = params.get('end') || ''
+  const dateLabel = start && end ? `${shortDate(start)} - ${shortDate(end)}` : 'Dec 20 - 24'
+  const bookPath = `/planner/book?cities=${encodeURIComponent(cities)}&start=${start}&end=${end}&travellers=${travellers}`
   const [active, setActive] = useState(1)
   const [saved, setSaved] = useState(false)
   const [askRegenerate, setAskRegenerate] = useState(false)
@@ -79,7 +91,7 @@ export default function Itinerary() {
             <dl className="grid grid-cols-2 gap-4 border-t border-outline pt-3 md:grid-cols-4">
               {[
                 ['Destinations', cityLabel, false],
-                ['Dates', 'Dec 20-24', false],
+                ['Dates', dateLabel, false],
                 ['Travelers', travellers + ' Travelers', false],
                 ['Est. Budget', '$1,420', true],
               ].map(([label, value, gold]) => (
@@ -174,6 +186,23 @@ export default function Itinerary() {
             <TripAssistant trip={{ cities: cityLabel, travellers }} />
           </aside>
         </div>
+
+        <section className="card flex flex-wrap items-center justify-between gap-4 border border-outline p-6">
+          <div>
+            <h2 className="font-headline text-xl font-bold text-ink">Happy with this plan?</h2>
+            <p className="mt-1 text-sm text-ink-soft">
+              Turn it into a booking request. We carry over {cityLabel}, {dateLabel} and {travellers} travelers, and you only add your contact details.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" onClick={openAssistant} className="inline-flex items-center gap-1.5 rounded border border-outline bg-card px-4 py-2.5 text-sm font-semibold text-ink hover:bg-surface-low">
+              <span className="msym text-[18px]">tune</span> Change the plan
+            </button>
+            <button type="button" onClick={() => navigate(bookPath)} className="btn-primary">
+              <span className="msym text-[18px]">check_circle</span> Yes, I want this trip
+            </button>
+          </div>
+        </section>
       </main>
 
       {askRegenerate && (

@@ -52,7 +52,10 @@ export default function BookingRequest() {
             <p className="mt-2 text-sm text-ink-soft">You will return directly to {trip.name} to complete your request.</p>
             <button
               type="button"
-              onClick={() => navigate(`/login?next=${encodeURIComponent(`/trips/${trip.slug}/book`)}`)}
+              onClick={() => {
+                const query = params.toString()
+                navigate(`/login?next=${encodeURIComponent(`/trips/${trip.slug}/book${query ? `?${query}` : ''}`)}`)
+              }}
               className="btn-primary mt-6 w-full justify-center"
             >
               Log In & Continue Booking
