@@ -158,7 +158,15 @@ export default function GuideBooking() {
               </div>
             </div>
             <aside className="card h-fit p-5">
-              <img src={guide.image} alt={guide.name} className="h-32 w-full rounded-xl object-cover" />
+              {guide.image ? (
+                <img src={guide.image} alt={guide.name} className="h-32 w-full rounded-xl object-cover" />
+              ) : (
+                <div className="flex h-32 w-full items-center justify-center rounded-xl bg-primary">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/10 font-headline text-xl font-semibold text-white">
+                    {guide.name.split(' ').map((part) => part[0]).slice(0, 2).join('')}
+                  </span>
+                </div>
+              )}
               <p className="mt-3 text-xs text-ink-soft">{guide.city}, Egypt</p>
               <h3 className="text-sm font-bold text-primary-ink">{guide.name}</h3>
               <p className="mt-1 text-xs font-semibold text-teal">{guide.specialization}</p>

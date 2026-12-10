@@ -31,7 +31,15 @@ export default function Wishlist() {
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {items.map((item) => (
               <div key={item.slug} className="card overflow-hidden">
-                {item.image && <img src={item.image} alt="" className="h-40 w-full object-cover" />}
+                {item.image ? (
+                  <img src={item.image} alt="" className="h-40 w-full object-cover" />
+                ) : (
+                  <div className="flex h-40 w-full items-center justify-center bg-primary">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/10 font-headline text-xl font-semibold text-white">
+                      {item.title.split(' ').map((part) => part[0]).slice(0, 2).join('')}
+                    </span>
+                  </div>
+                )}
                 <div className="p-5">
                   <p className="text-xs text-ink-soft">{item.meta}</p>
                   <h2 className="mt-1 text-lg font-bold text-primary-ink">{item.title}</h2>

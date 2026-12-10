@@ -99,10 +99,10 @@ export const hiddenGems = [
 
 // Hero slides used by the home page carousel
 export const heroSlides = [
-  { image: 'img/hero-nile.jpg', place: 'Golden Hour at Giza & the Nile' },
-  { image: 'img/hero-siwa.jpg', place: 'Siwa Oasis Salt Lakes' },
+  { image: 'img/hero-nile.jpg', place: 'Feluccas on the Nile at Aswan' },
+  { image: 'img/hero-siwa.jpg', place: 'Siwa Oasis from the Shali fortress' },
   { image: 'img/hero-nubian.jpg', place: 'Nubian Village, Aswan' },
-  { image: 'img/hero-cairo.jpg', place: 'Historic Islamic Cairo' },
+  { image: 'img/hero-cairo.jpg', place: 'Cairo skyline from the Nile' },
 ]
 
 export const planSteps = [
@@ -146,7 +146,7 @@ export const explorePlaces = [
     rating: 4.8,
     reviews: '12k',
     price: '$10 Entry',
-    image: 'img/place-marsa-alam.jpg',
+    image: 'img/place-alexandria.jpg',
     badge: 'Cultural Landmark',
   },
   {
@@ -229,7 +229,7 @@ export const gems = [
     reviews: '940',
     price: 'From $22 / day',
     action: 'Pottery Workshop',
-    image: 'img/gem-fayoum.jpg',
+    image: 'img/place-tunis.jpg',
     description:
       'Eco-friendly mud-brick sanctuary founded by Evelyne Porret, known for handmade clay pottery studios and Lake Qarun birdwatching.',
   },
@@ -243,7 +243,7 @@ export const gems = [
     reviews: '680',
     price: 'From $35 / exp',
     action: 'Bedouin Guide',
-    image: 'img/place-marsa-alam.jpg',
+    image: 'img/place-wadi-el-gemal.jpg',
     description:
       'Untouched marine park with shallow mangrove deltas, endangered sea turtles and authentic Ababda nomadic hospitality.',
   },
@@ -257,7 +257,7 @@ export const gems = [
     reviews: '1.5k',
     price: 'From $75 / night',
     action: 'Desert Camp',
-    image: 'img/hero-siwa.jpg',
+    image: 'img/place-crystal-valley.jpg',
     description:
       'Sleep under the Milky Way surrounded by giant chalk mushroom sculptures carved by Saharan winds over millions of years.',
   },
@@ -330,8 +330,8 @@ export const placeDetails = {
       { icon: 'nights_stay', title: 'Desert Camp', text: 'Sunset over the Great Sand Sea, then a night sky with no light pollution.' },
     ],
     guides: [
-      { name: 'Salma Mansour', role: 'Pottery master & village host', rating: 4.9, image: 'img/testimonial-sarah.jpg' },
-      { name: 'Osama Ramadan', role: 'Desert guide, 12 years', rating: 4.8, image: 'img/avatar.jpg' },
+      { name: 'Salma Mansour', role: 'Pottery master & village host', rating: 4.9, image: null },
+      { name: 'Osama Ramadan', role: 'Desert guide, 12 years', rating: 4.8, image: null },
     ],
   },
 }

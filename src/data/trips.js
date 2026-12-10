@@ -77,7 +77,7 @@ export const trips = [
     duration: '3 Days',
     durationLong: '3 Days / 2 Nights',
     price: 390,
-    image: 'img/gem-dahab.jpg',
+    image: 'img/place-white-desert.jpg',
     short: '4x4 desert expedition across chalk monoliths, Crystal Mountain, and Bedouin campfires.',
     overview:
       'A 4x4 crossing of the Western Desert from Bahariya to the White Desert, with two nights under the stars and a Bedouin cook at camp.',
@@ -157,7 +157,7 @@ export const trips = [
     duration: '1 Day',
     durationLong: '1 Day',
     price: 120,
-    image: 'img/place-islamic-cairo.jpg',
+    image: 'img/place-coptic-cairo.jpg',
     short: 'A quiet day through Coptic Cairo, the Hanging Church and the cave churches of Mokattam.',
     overview:
       'One day across the churches of old Babylon, the Hanging Church and the Cave Church in Mokattam with a guide who works with the community there.',

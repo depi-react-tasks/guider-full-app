@@ -97,7 +97,7 @@ export const savedAiTrips = [
 export const wishlist = [
   { type: 'destination', slug: 'karnak-temple', title: 'Karnak Temple Complex', meta: 'Luxor - Historical Sites', image: 'img/place-karnak.jpg' },
   { type: 'destination', slug: 'siwa-salt-lakes', title: 'Siwa Salt Lakes', meta: 'Siwa Oasis - Hidden Gems', image: 'img/gem-siwa.jpg' },
-  { type: 'guide', slug: 'karim-mansour', title: 'Karim Mansour', meta: 'Luxor - 12 Years Exp.', image: 'img/testimonial-sarah.jpg' },
+  { type: 'guide', slug: 'karim-mansour', title: 'Karim Mansour', meta: 'Luxor - 12 Years Exp.', image: null },
 ]
 
 export const contributions = [

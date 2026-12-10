@@ -29,7 +29,7 @@ export const destinations = [
     category: 'Museums',
     tagline: 'Museums & Ancient Heritage',
     hiddenGem: false,
-    image: 'img/place-giza.jpg',
+    image: 'img/place-gem.jpg',
     short: "Overlooking the Giza Pyramids, housing over 100,000 ancient Egyptian artifacts.",
     description:
       'Overlooking the Giza Pyramids, the Grand Egyptian Museum houses over 100,000 artifacts spanning prehistory through the Greco-Roman era, including the complete Tutankhamun collection displayed together for the first time.',
@@ -125,7 +125,7 @@ export const destinations = [
     category: 'Hidden Gems',
     tagline: 'Hidden Gem',
     hiddenGem: true,
-    image: 'img/gem-fayoum.jpg',
+    image: 'img/place-tunis.jpg',
     short: 'An artisan pottery oasis overlooking Lake Qarun with palm-shaded studios and quiet desert trails.',
     description:
       'A hillside village of pottery workshops above Lake Qarun. Spend a morning in the studios, lunch on the terrace, then walk the desert ridge behind the village.',
@@ -221,7 +221,7 @@ export const destinations = [
     category: 'Cultural Experiences',
     tagline: 'Cultural Experience',
     hiddenGem: false,
-    image: 'img/place-islamic-cairo.jpg',
+    image: 'img/place-khan.jpg',
     short: 'The medieval bazaar of copper, lanterns and coffee at the end of Al-Muizz Street.',
     description:
       'A bazaar in use since the 14th century. Lantern shops, copper workshops, perfume sellers and the old coffeehouses around El Fishawy.',
@@ -253,7 +253,7 @@ export const destinations = [
     category: 'Beaches',
     tagline: 'Beaches & Diving',
     hiddenGem: false,
-    image: 'img/place-marsa-alam.jpg',
+    image: 'img/place-ras-mohammed.jpg',
     short: 'A protected reef at the tip of Sinai with coral walls and clear, calm water.',
     description:
       'Egypt’s oldest marine park, where the Gulf of Suez meets the Gulf of Aqaba. Coral walls, sharks in season, and shallow lagoons for snorkellers.',
@@ -285,7 +285,7 @@ export const destinations = [
     category: 'Nature',
     tagline: 'Nature & Desert',
     hiddenGem: false,
-    image: 'img/gem-dahab.jpg',
+    image: 'img/place-white-desert.jpg',
     short: 'Chalk monoliths, Crystal Mountain and a sky of stars over the Farafra sands.',
     description:
       'Wind-carved chalk formations that look like mushrooms and tents, best seen at sunrise and sunset, with desert camps under a full sky of stars.',

@@ -1,5 +1,34 @@
 # Image credits
 
-- `public/img/place-karnak.jpg` - "Karnak Temple Great Hypostyle Hall 2014" by Tsyganov Sergey,
-  Wikimedia Commons, CC0 1.0 (public domain dedication).
-  Source: https://commons.wikimedia.org/wiki/File:Karnak_Temple_Great_Hypostyle_Hall_2014.jpg
+All photos are from Wikimedia Commons under the licence shown. Files were resized for the web
+(long edge 1400 px) and cropped where needed for card and hero framing; no other edits.
+
+| File | Subject | Source (Wikimedia Commons) | Author | Licence |
+| --- | --- | --- | --- | --- |
+| `public/img/hero-nile.jpg` | Feluccas on the Nile at Aswan | [El Nilo a su paso por Asuán, Egipto, 2022-04-01, DD 173-174 HDR](https://commons.wikimedia.org/wiki/File:El_Nilo_a_su_paso_por_Asu%C3%A1n,_Egipto,_2022-04-01,_DD_173-174_HDR.jpg) | Diego Delso | CC BY-SA 4.0 |
+| `public/img/hero-cairo.jpg` | Cairo skyline with the Cairo Tower | [Cairo Tower, al-Qāhirah, CG, EGY (40942425723)](https://commons.wikimedia.org/wiki/File:Cairo_Tower,_al-Q%C4%81hirah,_CG,_EGY_(40942425723).jpg) | Warren LeMay | CC0 1.0 |
+| `public/img/hero-siwa.jpg` | Siwa Oasis seen from the Shali fortress | [Shali Fortress002](https://commons.wikimedia.org/wiki/File:Shali_Fortress002.jpg) | ولاء | Public domain |
+| `public/img/hero-nubian.jpg` | Nubian house lane, Nagaa Suhayl Gharb, Aswan | [Nubian House, Nagaa Suhayl Gharb, AG, EGY (48026608526)](https://commons.wikimedia.org/wiki/File:Nubian_House,_Nagaa_Suhayl_Gharb,_AG,_EGY_(48026608526).jpg) | Warren LeMay | CC0 1.0 |
+| `public/img/place-giza.jpg` | Great Sphinx with the pyramid of Khafre | [Great Sphinx of Giza](https://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza_(%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84).jpg) | Petar Milošević | CC BY-SA 4.0 |
+| `public/img/place-gem.jpg` | Grand Egyptian Museum, main hall | [Grand Egyptian Museum 2025](https://commons.wikimedia.org/wiki/File:Grand_Egyptian_Museum_2025.jpg) | Amr F. Nagy | Public domain |
+| `public/img/place-karnak.jpg` | Great Hypostyle Hall, Karnak Temple, Luxor | [Karnak Temple Great Hypostyle Hall 2014](https://commons.wikimedia.org/wiki/File:Karnak_Temple_Great_Hypostyle_Hall_2014.jpg) | Tsyganov Sergey | CC0 1.0 |
+| `public/img/place-islamic-cairo.jpg` | Al-Azhar Mosque, Islamic Cairo | [The Al-Azhar Mosque in Cairo 11](https://commons.wikimedia.org/wiki/File:The_Al-Azhar_Mosque_in_Cairo_11.jpg) | CumaliOnal | CC0 1.0 |
+| `public/img/place-khan.jpg` | Khan el-Khalili bazaar, lamp shop | [Khan el-Khalili 2019](https://commons.wikimedia.org/wiki/File:Khan_el-Khalili_2019.jpg) | Mohammed Moussa | CC BY-SA 4.0 |
+| `public/img/place-coptic-cairo.jpg` | Courtyard of the Hanging Church, Coptic Cairo | [Cairo - Coptic area - Hanging Church courtyard](https://commons.wikimedia.org/wiki/File:Cairo_-_Coptic_area_-_Hanging_Church_courtyard.JPG) | Ummagumma (Wikimedia Commons) | CC BY-SA 4.0 |
+| `public/img/place-marsa-alam.jpg` | Coral reef, Red Sea | [Gesundes Korallenriff im Roten Meer 2](https://commons.wikimedia.org/wiki/File:Gesundes_Korallenriff_im_Roten_Meer_2.jpg) | Mausemarie | CC BY-SA 4.0 |
+| `public/img/place-ras-mohammed.jpg` | Reef in Ras Muhammad National Park | [Arrecife de coral, parque nacional Ras Muhammad, Egipto](https://commons.wikimedia.org/wiki/File:Arrecife_de_coral,_parque_nacional_Ras_Muhammad,_Egipto.jpg) | Diego Delso | CC BY-SA 4.0 |
+| `public/img/place-wadi-el-gemal.jpg` | Wadi El Gemal desert and coast, Red Sea | [WadiElGimal1](https://commons.wikimedia.org/wiki/File:WadiElGimal1.jpg) | Roland Unger | CC BY-SA 4.0 |
+| `public/img/place-alexandria.jpg` | Bibliotheca Alexandrina, exterior plaza | [Alexandria library outside](https://commons.wikimedia.org/wiki/File:Alexandria_library_outside.jpg) | Mmelouk | CC BY-SA 4.0 |
+| `public/img/place-white-desert.jpg` | Chalk formations, White Desert | [White Desert, Egypt](https://commons.wikimedia.org/wiki/File:White_Desert,_Egypt.jpg) | Vyacheslav Argenberg | CC BY 4.0 |
+| `public/img/place-crystal-valley.jpg` | Desert outskirts of Siwa, Libyan Desert | [Siwa Oasis, Outskirts, Libyan Desert, Egypt](https://commons.wikimedia.org/wiki/File:Siwa_Oasis,_Outskirts,_Libyan_Desert,_Egypt.jpg) | Vyacheslav Argenberg | CC BY 4.0 |
+| `public/img/gem-siwa.jpg` | Salt pool at Siwa | [Siwa Salt pools06](https://commons.wikimedia.org/wiki/File:Siwa_Salt_pools06.jpg) | ولاء | Public domain |
+| `public/img/gem-nubian.jpg` | Nubian houses on the Nile, Aswan | [Nubian house in the bank of River Nile Aswan, Egypt](https://commons.wikimedia.org/wiki/File:Nubian_house_in_the_bank_of_River_Nile_Aswan,_Egypt.JPG) | Belmahdy | CC BY-SA 4.0 |
+| `public/img/gem-dahab.jpg` | Dahab coastline and mosque, Sinai | [Dahab, Egypt](https://commons.wikimedia.org/wiki/File:Dahab,_Egypt.jpg) | Dr. Ondřej Havelka | CC BY-SA 4.0 |
+| `public/img/gem-fayoum.jpg` | Magic Lake, Fayoum | [Magic lake](https://commons.wikimedia.org/wiki/File:Magic_lake_-_Jissy_Ismail_-_%D8%A7%D9%84%D8%A8%D8%AD%D9%8A%D8%B1%D9%87_%D8%A7%D9%84%D9%85%D8%B3%D8%AD%D9%88%D8%B1%D9%87_-_%D9%8A%D8%A7%D8%B3%D9%85%D9%8A%D9%86_%D8%A7%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84_%D8%A8%D9%8A%D9%88%D9%85%D9%8A.JPG) | Yasmin Ismail Bayoumi | CC BY-SA 4.0 |
+| `public/img/place-tunis.jpg` | Pottery at the Eveline pottery school, Tunis Village, Fayoum | [Eveline Pottery School - Fayoum (2)](https://commons.wikimedia.org/wiki/File:Eveline_Pottery_School_-_Fayoum_(2).JPG) | Mohamed Ahmed Hassan | CC BY-SA 3.0 |
+
+## People
+
+Tour guides, hosts and travellers in the demo are sample people, not real individuals. Guide cards,
+the guide profile and the booking page show generated initials instead of a photo, so no real
+person is presented as a named guide.
