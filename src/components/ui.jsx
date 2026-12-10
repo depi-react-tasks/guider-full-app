@@ -8,7 +8,7 @@ export function PageHero({ eyebrow, title, subtitle, image, children, align = 'l
       {image && <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />}
       <div className={`container-page relative z-10 flex flex-col gap-3 py-12 md:py-16 ${align === 'center' ? 'items-center text-center' : ''}`}>
         {eyebrow && (
-          <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-gold px-3 py-1 text-xs font-semibold text-on-gold">
+          <span className={`inline-flex items-center gap-1.5 ${align === 'center' ? 'self-center' : 'self-start'} rounded-full bg-gold px-3 py-1 text-xs font-semibold text-on-gold`}>
             {eyebrow}
           </span>
         )}
