@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import Navbar from '../../components/Navbar.jsx'
 import Footer from '../../components/Footer.jsx'
@@ -11,7 +12,9 @@ export default function DestinationDetails() {
   const navigate = useNavigate()
   const { loggedIn } = useAuth()
   const place = findDestination(slug)
-  const [saved, setSaved] = useState(false)
+  const [params] = useSearchParams()
+  // Coming back from login after tapping Save: the item is saved already.
+  const [saved, setSaved] = useState(params.get('save') === '1')
   const [prompt, setPrompt] = useState(false)
 
   if (!place) {
@@ -133,7 +136,7 @@ export default function DestinationDetails() {
         text="You are currently browsing as a guest. Sign in to save places across devices and build your trip. You will return right here after logging in."
         cta="Log In / Sign Up"
         onClose={() => setPrompt(false)}
-        onContinue={() => navigate(`/login?next=${encodeURIComponent(`/explore/${place.slug}`)}`)}
+        onContinue={() => navigate(`/login?next=${encodeURIComponent(`/explore/${place.slug}?save=1`)}`)}
       />
       <Footer />
     </div>
