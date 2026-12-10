@@ -32,7 +32,7 @@ export default function ForgotPassword() {
         <AuthHero
           badge="Password Recovery"
           title="Reset Your Password"
-          subtitle="Tell us the email on your Guider account and we’ll walk you through setting a new password."
+          subtitle="Tell us the email on your Guider account and we’ll walk you through the reset step. This demo doesn’t send email."
           note={{
             title: 'Your Trips Stay Safe',
             text: 'A password reset never touches your saved destinations, AI itineraries or booking requests.',
@@ -44,13 +44,14 @@ export default function ForgotPassword() {
             {sent ? (
               <div className="rounded-2xl border border-outline bg-card p-8 text-center">
                 <span className="msym msym-fill text-[40px] text-primary">mark_email_read</span>
-                <h1 className="mt-2 font-headline text-2xl font-semibold text-ink">Check Your Email</h1>
+                <h1 className="mt-2 font-headline text-2xl font-semibold text-ink">Reset Step (Demo)</h1>
                 <p className="mt-2 text-sm text-ink-soft">
-                  If an account matches <span className="font-semibold text-ink">{email}</span>, you’ll get
-                  instructions to set a new password.
+                  In the live product, reset instructions would go to{' '}
+                  <span className="font-semibold text-ink">{email}</span>.
                 </p>
-                <p className="mt-3 rounded-lg bg-surface-low px-3 py-2 text-xs text-ink-soft">
-                  Demo notice: this is a front-end demo, so no email is actually sent.
+                <p className="mt-3 rounded-lg bg-surface-low px-3 py-2 text-xs leading-5 text-ink-soft">
+                  <span className="font-semibold text-ink">No email was sent.</span> This is a front-end demo, so nothing
+                  was emailed and no password was changed.
                 </p>
                 <Link to={backToLogin} className="btn-primary mt-6 w-full justify-center">Back to Login</Link>
               </div>
@@ -58,7 +59,7 @@ export default function ForgotPassword() {
               <div className="flex flex-col gap-4 rounded-2xl border border-outline bg-card p-6 lg:p-8">
                 <div className="flex flex-col gap-1">
                   <h1 className="font-headline text-2xl font-semibold text-ink">Forgot Your Password?</h1>
-                  <p className="text-sm text-ink-soft">Enter the email on your account and we’ll send reset instructions.</p>
+                  <p className="text-sm text-ink-soft">Enter the email on your account and we’ll take you to the reset step.</p>
                 </div>
                 <form onSubmit={submit} noValidate className="flex flex-col gap-4">
                   <Field label="Email Address" required error={error}>
@@ -74,7 +75,7 @@ export default function ForgotPassword() {
                       />
                     </div>
                   </Field>
-                  <button type="submit" className="btn-primary w-full justify-center">Send Reset Link</button>
+                  <button type="submit" className="btn-primary w-full justify-center">Continue</button>
                 </form>
                 <Link to={backToLogin} className="text-center text-xs font-semibold text-ink-soft hover:text-primary">
                   Back to Login

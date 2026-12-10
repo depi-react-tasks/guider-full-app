@@ -79,6 +79,11 @@ export default function Signup() {
                   <p className="text-sm text-ink-soft">Only the essentials — get started in under a minute.</p>
                 </div>
 
+                <p className="rounded-lg bg-surface-low px-3 py-2 text-xs leading-5 text-ink-soft">
+                  <span className="font-semibold text-ink">Demo sign-up.</span> No account is created on a server and nothing is emailed.
+                  Please don’t use a real password.
+                </p>
+
                 <form onSubmit={submit} noValidate className="flex flex-col gap-4">
                   <Field label="Full Name" required error={errors.name}>
                     <input value={form.name} onChange={set('name')} className="input py-2.5" placeholder="Your full name" autoComplete="name" />

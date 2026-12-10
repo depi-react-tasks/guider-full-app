@@ -60,6 +60,11 @@ export default function Login() {
                   <p className="text-sm text-ink-soft">Enter your credentials to access your Guider account.</p>
                 </div>
 
+                <p className="rounded-lg bg-surface-low px-3 py-2 text-xs leading-5 text-ink-soft">
+                  <span className="font-semibold text-ink">Demo sign-in.</span> Any valid email and password open the demo account.
+                  Please don’t enter a real password.
+                </p>
+
                 <form onSubmit={submit} noValidate className="flex flex-col gap-4">
                   <Field label="Email Address" required error={errors.email}>
                     <div className="relative">
