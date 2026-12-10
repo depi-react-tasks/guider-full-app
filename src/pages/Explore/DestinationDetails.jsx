@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import Navbar from '../../components/Navbar.jsx'
@@ -6,6 +6,7 @@ import Footer from '../../components/Footer.jsx'
 import { Breadcrumbs } from '../../components/ui.jsx'
 import { findDestination } from '../../data/destinations.js'
 import { useAuth } from '../../lib/auth.jsx'
+import { saveDestination } from '../../lib/demoStore.js'
 
 export default function DestinationDetails() {
   const { slug } = useParams()
@@ -29,6 +30,21 @@ export default function DestinationDetails() {
     )
   }
 
+  const wishlistItem = {
+    slug: place?.slug,
+    title: place?.name,
+    meta: `${place?.area} - ${place?.category}`,
+    image: place?.image,
+  }
+
+  useEffect(() => {
+    // Returning from sign-in for this action finishes the save.
+    if (loggedIn && params.get('save') === '1' && place) {
+      saveDestination({ slug: place.slug, title: place.name, meta: `${place.area} - ${place.category}`, image: place.image })
+      setSaved(true)
+    }
+  }, [loggedIn])
+
   const onSave = () => {
     if (!loggedIn) {
       // Straight to login, as the Stitch auth-redirect screen shows; coming
@@ -36,6 +52,7 @@ export default function DestinationDetails() {
       navigate(`/login?next=${encodeURIComponent(`/explore/${place.slug}?save=1`)}`)
       return
     }
+    saveDestination(wishlistItem)
     setSaved(true)
   }
 
@@ -62,6 +79,12 @@ export default function DestinationDetails() {
               <span className="msym text-[18px]">auto_awesome</span> Plan Visit with AI
             </Link>
           </div>
+          {saved && (
+            <p className="mt-3 text-sm text-white/85">
+              Saved to your wishlist.{' '}
+              <Link to="/account/wishlist" className="font-bold underline decoration-white/40 underline-offset-4">View Wishlist</Link>
+            </p>
+          )}
         </div>
       </section>
 

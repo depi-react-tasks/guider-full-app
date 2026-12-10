@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Navbar from '../../components/Navbar.jsx'
 import Footer from '../../components/Footer.jsx'
 import { Breadcrumbs, Field } from '../../components/ui.jsx'
+import { addGem } from '../../lib/demoStore.js'
 
 export default function ShareGem() {
   const [form, setForm] = useState({ name: '', city: '', category: 'Hidden Gems', description: '' })
@@ -64,7 +65,14 @@ export default function ShareGem() {
               </dl>
               <div className="flex flex-wrap justify-between gap-2">
                 <button type="button" onClick={() => setReview(false)} className="btn-outline"><span className="msym text-[18px]">edit</span> Edit Details</button>
-                <button type="button" onClick={() => setSent(true)} className="btn-primary">Submit Recommendation</button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    addGem({ title: form.name, city: form.city, category: form.category, description: form.description })
+                    setSent(true)
+                  }}
+                  className="btn-primary"
+                >Submit Recommendation</button>
               </div>
             </div>
             ) : (

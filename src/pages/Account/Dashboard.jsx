@@ -4,11 +4,12 @@ import Footer from '../../components/Footer.jsx'
 import { StatusBadge, Breadcrumbs } from '../../components/ui.jsx'
 import { useAuth } from '../../lib/auth.jsx'
 import { bookingRequests, savedAiTrips, wishlist, contributions } from '../../data/bookings.js'
+import { getSavedDestinations, getGems } from '../../lib/demoStore.js'
 
 const tabs = [
   { label: 'Overview', icon: 'dashboard', to: '/account' },
   { label: 'My Trips', icon: 'luggage', to: '/account/trips' },
-  { label: 'Wishlist', icon: 'favorite', to: '/account' },
+  { label: 'Wishlist', icon: 'favorite', to: '/account/wishlist' },
   { label: 'My Booking Requests', icon: 'event_note', to: '/account/bookings' },
   { label: 'My Contributions', icon: 'auto_awesome', to: '/account' },
   { label: 'Share a Hidden Gem', icon: 'add_location_alt', to: '/account/share-gem' },
@@ -17,6 +18,15 @@ const tabs = [
 export default function Dashboard() {
   const { user, signOut } = useAuth()
   const pending = bookingRequests.filter((item) => item.status === 'pending')
+  const savedHere = getSavedDestinations()
+  const wishlistItems = [...savedHere, ...wishlist.filter((item) => !savedHere.some((saved) => saved.slug === item.slug))]
+  const gemItems = getGems().map((gem) => ({
+    city: gem.city,
+    status: 'pending',
+    title: gem.title,
+    note: 'Your recommendation has been submitted and is currently pending review.',
+  }))
+  const contributionItems = [...gemItems, ...contributions]
 
   return (
     <div className="flex min-h-screen flex-col bg-surface">
@@ -113,9 +123,12 @@ export default function Dashboard() {
             </div>
 
             <div className="card p-5">
-              <h2 className="text-sm font-bold text-primary-ink">Wishlist</h2>
+              <div className="flex items-center justify-between">
+                <h2 className="text-sm font-bold text-primary-ink">Wishlist</h2>
+                <Link to="/account/wishlist" className="text-xs font-bold text-primary">View Wishlist</Link>
+              </div>
               <ul className="mt-3 divide-y divide-muted2">
-                {wishlist.map((item) => (
+                {wishlistItems.slice(0, 3).map((item) => (
                   <li key={item.title} className="flex items-center gap-3 py-3">
                     <img src={item.image} alt="" className="h-12 w-16 rounded-lg object-cover" />
                     <div className="min-w-0 flex-1">
@@ -136,7 +149,7 @@ export default function Dashboard() {
                 <Link to="/account/share-gem" className="btn-outline px-3 py-1.5 text-xs"><span className="msym text-[16px]">add_location_alt</span> Share a Hidden Gem</Link>
               </div>
               <ul className="mt-3 space-y-3">
-                {contributions.map((item) => (
+                {contributionItems.map((item) => (
                   <li key={item.title} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-muted2 p-3">
                     <div>
                       <p className="text-xs text-ink-soft">{item.city}</p>

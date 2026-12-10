@@ -12,6 +12,7 @@ import Planner from './pages/Planner/Planner.jsx'
 import Itinerary from './pages/Planner/Itinerary.jsx'
 import Dashboard from './pages/Account/Dashboard.jsx'
 import SavedTrips from './pages/Account/SavedTrips.jsx'
+import Wishlist from './pages/Account/Wishlist.jsx'
 import Bookings from './pages/Account/Bookings.jsx'
 import ShareGem from './pages/Account/ShareGem.jsx'
 import Contact from './pages/Support/Contact.jsx'
@@ -55,6 +56,7 @@ export default function App() {
       <Route path="/planner/itinerary" element={<Itinerary />} />
       <Route path="/account" element={<RequireAuth><Dashboard /></RequireAuth>} />
       <Route path="/account/trips" element={<RequireAuth><SavedTrips /></RequireAuth>} />
+      <Route path="/account/wishlist" element={<RequireAuth><Wishlist /></RequireAuth>} />
       <Route path="/account/bookings" element={<RequireAuth><Bookings /></RequireAuth>} />
       <Route path="/account/share-gem" element={<RequireAuth><ShareGem /></RequireAuth>} />
       <Route path="/contact" element={<Contact />} />
