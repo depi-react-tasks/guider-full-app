@@ -97,7 +97,11 @@ export default function Guides() {
           </aside>
 
           <div>
-            <SectionHead eyebrow="Meet Our Tour Guides" title={`Showing ${filtered.length} guides`} subtitle="Find knowledgeable local guides ready to make your journey more meaningful." />
+            <SectionHead
+              title="Meet Our Tour Guides"
+              subtitle="Find knowledgeable local guides ready to make your journey more meaningful."
+              action={<span className="text-sm text-ink-soft">Showing {filtered.length} guides</span>}
+            />
             {filtered.length === 0 ? (
               <EmptyState
                 icon="person_search"

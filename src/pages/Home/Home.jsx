@@ -19,7 +19,7 @@ export default function Home() {
 
       {/* Hero — photo over navy, sand pill, display headline, search card */}
       <section className="relative overflow-hidden bg-primary text-white">
-        <img src="img/hero-cairo.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
+        <img src="img/hero-nile.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
         <div className="container-page relative z-10 flex flex-col gap-6 py-12 md:py-16">
           <div className="flex max-w-2xl flex-col gap-4">
             <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-gold px-3 py-1 text-xs font-semibold text-on-gold">
@@ -63,10 +63,10 @@ export default function Home() {
       {/* Categories */}
       <section className="container-page py-14">
         <SectionHead
-          eyebrow="Explore by Category"
-          title="Start with what inspires your next trip"
+          title="Explore by Category"
+          subtitle="Start with what inspires your next trip."
           action={
-            <Link to="/explore" className="flex items-center gap-1 text-sm font-semibold text-primary">
+            <Link to="/explore" className="flex items-center gap-1 text-sm font-semibold text-teal hover:text-primary">
               View All Destinations <span className="msym text-[18px]">arrow_forward</span>
             </Link>
           }
@@ -90,11 +90,10 @@ export default function Home() {
       {/* Featured destinations */}
       <section className="container-page pb-14">
         <SectionHead
-          eyebrow="Featured Destinations"
-          title="Handpicked places across Egypt"
-          subtitle="Explore at your own pace, then plan the visit with AI."
+          title="Featured Destinations"
+          subtitle="Handpicked places across Egypt to explore at your own pace."
           action={
-            <Link to="/explore" className="flex items-center gap-1 text-sm font-semibold text-primary">
+            <Link to="/explore" className="flex items-center gap-1 text-sm font-semibold text-teal hover:text-primary">
               Explore All <span className="msym text-[18px]">arrow_forward</span>
             </Link>
           }
@@ -110,10 +109,10 @@ export default function Home() {
       <section className="bg-card py-14">
         <div className="container-page">
           <SectionHead
-            eyebrow="Popular Curated Trips"
-            title="Journeys travelers love"
+            title="Popular Curated Trips"
+            subtitle="Multi-day journeys you can request as they are."
             action={
-              <Link to="/trips" className="flex items-center gap-1 text-sm font-semibold text-primary">
+              <Link to="/trips" className="flex items-center gap-1 text-sm font-semibold text-teal hover:text-primary">
                 Browse Trips <span className="msym text-[18px]">arrow_forward</span>
               </Link>
             }
