@@ -20,7 +20,7 @@ export default function TripDetails() {
       <div className="min-h-screen bg-surface">
         <Navbar />
         <div className="container-page py-24 text-center">
-          <h1 className="text-2xl font-extrabold text-primary-ink">Trip not found</h1>
+          <h1 className="text-2xl font-bold text-primary-ink">Trip not found</h1>
           <Link to="/trips" className="btn-primary mt-6">Back to Trips</Link>
         </div>
         <Footer />
@@ -56,7 +56,7 @@ export default function TripDetails() {
             <span className="flex items-center gap-1"><span className="msym text-[16px]">location_on</span>{trip.location}</span>
             <span className="flex items-center gap-1"><span className="msym text-[16px]">schedule</span>{trip.durationLong}</span>
           </div>
-          <h1 className="mt-3 max-w-3xl text-3xl font-extrabold md:text-4xl">{trip.name}</h1>
+          <h1 className="mt-3 max-w-3xl text-3xl font-bold md:text-4xl">{trip.name}</h1>
           <p className="mt-2 text-sm text-white/80">From ${trip.price} per traveler</p>
         </div>
       </section>
@@ -64,13 +64,13 @@ export default function TripDetails() {
       <section className="container-page grid gap-8 py-12 lg:grid-cols-[1fr_340px]">
         <div className="space-y-10">
           <div>
-            <h2 className="text-xl font-extrabold text-primary-ink">Trip Overview</h2>
+            <h2 className="text-xl font-bold text-primary-ink">Trip Overview</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">{trip.overview}</p>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2">
             <div>
-              <h3 className="text-base font-extrabold text-primary-ink">Trip Highlights</h3>
+              <h3 className="text-base font-bold text-primary-ink">Trip Highlights</h3>
               <ul className="mt-3 space-y-2">
                 {trip.highlights.map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-ink-soft">
@@ -80,7 +80,7 @@ export default function TripDetails() {
               </ul>
             </div>
             <div>
-              <h3 className="text-base font-extrabold text-primary-ink">Main Attractions</h3>
+              <h3 className="text-base font-bold text-primary-ink">Main Attractions</h3>
               <ul className="mt-3 space-y-2">
                 {trip.attractions.map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-ink-soft">
@@ -92,7 +92,7 @@ export default function TripDetails() {
           </div>
 
           <div>
-            <h2 className="text-xl font-extrabold text-primary-ink">Day-by-Day Itinerary</h2>
+            <h2 className="text-xl font-bold text-primary-ink">Day-by-Day Itinerary</h2>
             <ol className="mt-4 space-y-4">
               {trip.itinerary.map((day) => (
                 <li key={day.day} className="card p-5">
@@ -109,7 +109,7 @@ export default function TripDetails() {
 
           <div className="grid gap-6 sm:grid-cols-2">
             <div>
-              <h3 className="text-base font-extrabold text-primary-ink">What’s Included</h3>
+              <h3 className="text-base font-bold text-primary-ink">What’s Included</h3>
               <ul className="mt-3 space-y-2">
                 {trip.included.map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-ink-soft">
@@ -119,7 +119,7 @@ export default function TripDetails() {
               </ul>
             </div>
             <div>
-              <h3 className="text-base font-extrabold text-primary-ink">What’s Not Included</h3>
+              <h3 className="text-base font-bold text-primary-ink">What’s Not Included</h3>
               <ul className="mt-3 space-y-2">
                 {trip.notIncluded.map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-ink-soft">
@@ -131,13 +131,13 @@ export default function TripDetails() {
           </div>
 
           <div className="rounded-2xl border border-muted2 bg-muted p-5">
-            <h3 className="text-sm font-extrabold text-primary-ink">Pricing & Booking Request Conditions</h3>
+            <h3 className="text-sm font-bold text-primary-ink">Pricing & Booking Request Conditions</h3>
             <p className="mt-2 text-sm text-ink-soft">{trip.pricingNote}</p>
           </div>
         </div>
 
         <aside className="card sticky top-24 h-fit p-5">
-          <p className="text-2xl font-extrabold text-primary-ink">${trip.price} <span className="text-xs font-semibold text-ink-soft">/ traveler</span></p>
+          <p className="text-2xl font-bold text-primary-ink">${trip.price} <span className="text-xs font-semibold text-ink-soft">/ traveler</span></p>
           <p className="mt-1 text-xs text-ink-soft">{trip.durationLong}</p>
           <label className="mt-4 block">
             <span className="mb-1 block text-xs font-semibold text-ink-soft">Preferred Date</span>

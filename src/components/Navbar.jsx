@@ -10,34 +10,37 @@ const links = [
   { label: 'About', to: '/about' },
 ]
 
-// Top navigation, shared by every page. The items and the guest/signed-in
-// states follow the Stitch navigation spec (Guest: Log In + Sign Up,
-// Signed in: My Account).
+// Header from the Stitch screens: white bar, navy wordmark, plain text links
+// with an underline on the current page. Guest state shows Log In + Sign Up;
+// signed-in state shows the My Account pill (Guider — Auth Redirect & Navigation).
 export default function Navbar() {
   const { pathname } = useLocation()
-  const { loggedIn, user, signOut } = useAuth()
+  const { loggedIn, user } = useAuth()
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
 
   const isActive = (to) => pathname === to || pathname.startsWith(`${to}/`)
+  const firstName = user?.name?.split(' ')[0]
 
   return (
-    <header className="sticky top-0 z-40 border-b border-muted2 bg-card/95 backdrop-blur">
-      <div className="container-page flex h-[72px] items-center justify-between gap-4">
-        <Link to="/home" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <img src="img/logo-mark.png" alt="Guider logo" className="h-9 w-auto" />
-          <span className="text-xl font-extrabold tracking-tight text-primary-ink">Guider</span>
+    <header className="sticky top-0 z-40 border-b border-outline bg-card">
+      <div className="container-page flex h-16 items-center justify-between gap-4">
+        <Link to="/home" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-white">
+            <span className="msym text-[22px]">explore</span>
+          </span>
+          <span className="font-headline text-xl font-semibold text-primary">Guider</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main Navigation" className="hidden items-center gap-6 lg:flex">
           {links.map((link) => (
             <Link
               key={link.to}
               to={link.to}
               className={
                 isActive(link.to)
-                  ? 'rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white'
-                  : 'rounded-full px-4 py-2 text-sm font-semibold text-ink-soft transition hover:bg-muted'
+                  ? 'border-b-2 border-primary pb-0.5 text-sm font-semibold text-primary'
+                  : 'text-sm font-semibold text-ink-soft transition hover:text-primary'
               }
             >
               {link.label}
@@ -45,26 +48,21 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-2.5 lg:flex">
           {loggedIn ? (
-            <>
-              <Link
-                to="/account"
-                className="flex items-center gap-2 rounded-full border border-outline px-3 py-2 text-sm font-semibold text-primary-ink transition hover:border-primary"
-              >
-                <span className="msym text-[18px] text-primary">account_circle</span>
-                {user?.name?.split(' ')[0] || 'My Account'}
-              </Link>
-              <button onClick={signOut} className="btn-soft" type="button">
-                <span className="msym text-[18px]">logout</span> Log out
-              </button>
-            </>
+            <Link
+              to="/account"
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-primary-ink"
+            >
+              <span className="msym text-[18px]">account_circle</span>
+              {firstName || 'My Account'}
+            </Link>
           ) : (
             <>
-              <Link to="/login" className="rounded-full px-4 py-2 text-sm font-semibold text-ink-soft hover:bg-muted">
+              <Link to="/login" className="btn-outline px-3.5 py-2">
                 Log In
               </Link>
-              <Link to="/signup" className="btn-primary py-2">
+              <Link to="/signup" className="btn-primary px-3.5 py-2">
                 Sign Up
               </Link>
             </>
@@ -73,7 +71,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-muted lg:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-surface-low lg:hidden"
           aria-label="Open menu"
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
@@ -83,7 +81,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="border-t border-muted2 bg-card lg:hidden">
+        <div className="border-t border-outline bg-card lg:hidden">
           <div className="container-page flex flex-col gap-1 py-4">
             {links.map((link) => (
               <Link
@@ -92,31 +90,18 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className={
                   isActive(link.to)
-                    ? 'rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-white'
-                    : 'rounded-lg px-4 py-3 text-sm font-semibold text-ink-soft hover:bg-muted'
+                    ? 'rounded-lg bg-primary-container px-4 py-3 text-sm font-semibold text-primary'
+                    : 'rounded-lg px-4 py-3 text-sm font-semibold text-ink-soft hover:bg-surface-low'
                 }
               >
                 {link.label}
               </Link>
             ))}
-            <div className="mt-2 flex flex-col gap-2 border-t border-muted2 pt-3">
+            <div className="mt-2 flex flex-col gap-2 border-t border-outline pt-3">
               {loggedIn ? (
-                <>
-                  <Link to="/account" onClick={() => setOpen(false)} className="btn-outline justify-center">
-                    <span className="msym text-[18px]">account_circle</span> My Account
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      signOut()
-                      setOpen(false)
-                      navigate('/home')
-                    }}
-                    className="btn-soft justify-center"
-                  >
-                    <span className="msym text-[18px]">logout</span> Log out
-                  </button>
-                </>
+                <Link to="/account" onClick={() => setOpen(false)} className="btn-primary justify-center">
+                  <span className="msym text-[18px]">account_circle</span> {firstName || 'My Account'}
+                </Link>
               ) : (
                 <>
                   <Link to="/login" onClick={() => setOpen(false)} className="btn-outline justify-center">

@@ -32,7 +32,7 @@ export default function GuideBooking() {
       <div className="min-h-screen bg-surface">
         <Navbar />
         <div className="container-page py-24 text-center">
-          <h1 className="text-2xl font-extrabold text-primary-ink">Guide not found</h1>
+          <h1 className="text-2xl font-bold text-primary-ink">Guide not found</h1>
           <Link to="/guides" className="btn-primary mt-6">Back to Tour Guides</Link>
         </div>
         <Footer />
@@ -47,7 +47,7 @@ export default function GuideBooking() {
         <div className="container-page py-20">
           <div className="card mx-auto max-w-lg p-8 text-center">
             <span className="msym text-[32px] text-primary">lock</span>
-            <h1 className="mt-2 text-xl font-extrabold text-primary-ink">Sign in to book this guide</h1>
+            <h1 className="mt-2 text-xl font-bold text-primary-ink">Sign in to book this guide</h1>
             <p className="mt-2 text-sm text-ink-soft">You will return right to {guide.name}’s profile to complete your booking request.</p>
             <button type="button" onClick={() => navigate(`/login?next=${encodeURIComponent(`/guides/${guide.slug}/book`)}`)} className="btn-primary mt-6 w-full justify-center">
               Log In & Continue
@@ -90,7 +90,7 @@ export default function GuideBooking() {
         {step === 1 && (
           <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_320px]">
             <div className="card p-6">
-              <h1 className="text-2xl font-extrabold text-primary-ink">Request a Private Tour Guide</h1>
+              <h1 className="text-2xl font-bold text-primary-ink">Request a Private Tour Guide</h1>
               <p className="mt-1 text-sm text-ink-soft">Independent guide booking request. No payment is collected upfront.</p>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -148,7 +148,7 @@ export default function GuideBooking() {
         {step === 2 && (
           <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_320px]">
             <div className="card p-6">
-              <h1 className="text-2xl font-extrabold text-primary-ink">Review Guide Booking Request</h1>
+              <h1 className="text-2xl font-bold text-primary-ink">Review Guide Booking Request</h1>
               <p className="mt-1 text-sm text-ink-soft">Confirm your details before sending your request to {guide.name}.</p>
               <dl className="mt-6 divide-y divide-muted2 text-sm">
                 {[
@@ -187,7 +187,7 @@ export default function GuideBooking() {
           <div className="mx-auto mt-6 max-w-2xl">
             <div className="card p-8 text-center">
               <span className="msym text-[40px] text-gold">hourglass_top</span>
-              <h1 className="mt-2 text-2xl font-extrabold text-primary-ink">Your Guide Booking Request Has Been Submitted!</h1>
+              <h1 className="mt-2 text-2xl font-bold text-primary-ink">Your Guide Booking Request Has Been Submitted!</h1>
               <p className="mt-2 text-sm text-ink-soft">Thank you! Your request has been received. You’ll be notified once its status is updated.</p>
               <div className="mt-6 rounded-2xl bg-muted p-5 text-left">
                 <dl className="space-y-3 text-sm">

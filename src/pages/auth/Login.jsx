@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import AuthHeader from '../../components/AuthHeader.jsx'
 import AuthHero from '../../components/AuthHero.jsx'
 import { Field } from '../../components/ui.jsx'
 import { useAuth } from '../../lib/auth.jsx'
+import { intendedDestination } from '../../lib/nextLabel.js'
 
 export default function Login() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
-  const next = params.get('next') || '/home'
+  const next = params.get('next') || '/'
   const { signIn } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -30,58 +32,87 @@ export default function Login() {
   }
 
   return (
-    <div className="grid min-h-screen md:grid-cols-2">
-      <AuthHero
-        city="Cairo"
-        temperature="24°C"
-        mood="Clear skies"
-        tip="Best time for the Giza plateau is an hour after opening"
-        tipPlace="Giza"
-        tipPrice="09:00"
-      />
-      <div className="flex flex-col justify-center bg-surface px-6 py-12 md:px-14">
-        <div className="mx-auto w-full max-w-md">
-          <Link to="/home" className="mb-6 inline-flex items-center gap-1 text-xs font-semibold text-ink-soft hover:text-primary">
-            <span className="msym text-[16px]">arrow_back</span> Continue Browsing as Guest
-          </Link>
-          <h1 className="text-2xl font-extrabold text-primary-ink">Welcome Back to Guider</h1>
-          <p className="mt-1 text-sm text-ink-soft">Sign in to continue your journey and manage your travel experiences.</p>
-          {next !== '/home' && (
-            <p className="mt-4 flex items-start gap-2 rounded-xl bg-primary-container p-3 text-xs font-semibold text-primary-ink">
-              <span className="msym text-[16px]">verified</span>
-              After signing in, we’ll take you straight back to where you left off.
-            </p>
-          )}
+    <div className="flex min-h-screen flex-col bg-surface">
+      <AuthHeader mode="login" />
 
-          <form onSubmit={submit} className="mt-6 space-y-4">
-            <Field label="Email Address" required error={errors.email}>
-              <input value={email} onChange={(event) => setEmail(event.target.value)} className="input py-2" placeholder="you@example.com" />
-            </Field>
-            <Field label="Password" required error={errors.password}>
-              <div className="relative">
-                <input type={show ? 'text' : 'password'} value={password} onChange={(event) => setPassword(event.target.value)} className="input py-2 pr-11" placeholder="Your password" />
-                <button type="button" onClick={() => setShow(!show)} aria-label="Show password" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-ink-soft">
-                  <span className="msym text-[18px]">{show ? 'visibility_off' : 'visibility'}</span>
-                </button>
+      <main className="grid flex-1 grid-cols-1 lg:grid-cols-12">
+        <AuthHero
+          badge={`Intended Destination: ${intendedDestination(next)}`}
+          title="Welcome Back to Guider"
+          subtitle="Sign in to continue your journey and manage your travel experiences."
+        />
+
+        <section className="flex items-center justify-center bg-surface p-6 lg:col-span-6 lg:p-10">
+          <div className="flex w-full max-w-md flex-col gap-6">
+            <div className="flex flex-col gap-4 rounded-2xl border border-outline bg-card p-6 lg:p-8">
+              <div className="flex flex-col gap-1">
+                <h2 className="font-headline text-2xl font-semibold text-ink">Log In to Your Account</h2>
+                <p className="text-sm text-ink-soft">Enter your credentials to access your Guider account.</p>
               </div>
-            </Field>
-            <div className="flex items-center justify-between text-xs">
-              <label className="flex items-center gap-2 text-ink-soft">
-                <input type="checkbox" className="h-4 w-4 rounded border-outline" /> Remember me
-              </label>
-              <Link to="/forgot-password" className="font-semibold text-primary">Forgot Password?</Link>
-            </div>
-            <button type="submit" disabled={loading} className="btn-primary w-full justify-center disabled:opacity-60">
-              {loading ? <span className="msym animate-spin text-[18px]">progress_activity</span> : null} Log In
-            </button>
-          </form>
 
-          <p className="mt-4 text-center text-xs text-ink-soft">
-            Don’t have an account?{' '}
-            <Link to={`/signup?next=${encodeURIComponent(next)}`} className="font-bold text-primary">Create an Account</Link>
-          </p>
-        </div>
-      </div>
+              <form onSubmit={submit} className="flex flex-col gap-4">
+                <Field label="Email Address" required error={errors.email}>
+                  <div className="relative">
+                    <span className="msym pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-ink-muted">mail</span>
+                    <input
+                      value={email}
+                      onChange={(event) => setEmail(event.target.value)}
+                      className="input py-2.5 pl-10"
+                      placeholder="you@example.com"
+                      type="email"
+                      autoComplete="email"
+                    />
+                  </div>
+                </Field>
+
+                <Field label="Password" required error={errors.password}>
+                  <div className="relative">
+                    <span className="msym pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-ink-muted">lock</span>
+                    <input
+                      type={show ? 'text' : 'password'}
+                      value={password}
+                      onChange={(event) => setPassword(event.target.value)}
+                      className="input py-2.5 pl-10 pr-11"
+                      placeholder="Your password"
+                      autoComplete="current-password"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShow(!show)}
+                      aria-label="Show password"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-ink-soft"
+                    >
+                      <span className="msym text-[18px]">{show ? 'visibility_off' : 'visibility'}</span>
+                    </button>
+                  </div>
+                </Field>
+
+                <div className="flex items-center justify-between text-xs">
+                  <label className="flex items-center gap-2 text-ink-soft">
+                    <input type="checkbox" className="h-4 w-4 rounded border-outline" /> Remember me
+                  </label>
+                  <Link to="/forgot-password" className="font-semibold text-primary">Forgot Password?</Link>
+                </div>
+
+                <button type="submit" disabled={loading} className="btn-primary w-full justify-center disabled:opacity-60">
+                  {loading ? <span className="msym animate-spin text-[18px]">progress_activity</span> : null} Log In
+                </button>
+              </form>
+
+              <p className="text-center text-xs text-ink-soft">
+                Don’t have an account?{' '}
+                <Link to={`/signup?next=${encodeURIComponent(next)}`} className="font-semibold text-primary">
+                  Create an Account
+                </Link>
+              </p>
+            </div>
+
+            <Link to="/" className="text-center text-xs font-semibold text-ink-soft hover:text-primary">
+              Continue Browsing as Guest
+            </Link>
+          </div>
+        </section>
+      </main>
     </div>
   )
 }

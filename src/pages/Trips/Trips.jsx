@@ -110,7 +110,7 @@ export default function Trips() {
         <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
           <aside className="card h-fit p-5">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-extrabold text-primary-ink">Filter Trips</h3>
+              <h3 className="text-sm font-bold text-primary-ink">Filter Trips</h3>
               <button type="button" onClick={clearAll} className="text-xs font-semibold text-primary">Clear All</button>
             </div>
             <div className="mt-4 space-y-4">

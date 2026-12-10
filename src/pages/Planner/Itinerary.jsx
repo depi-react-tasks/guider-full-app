@@ -45,7 +45,7 @@ export default function Itinerary() {
       <section className="bg-deep py-12 text-white">
         <div className="container-page">
           <span className="eyebrow text-primary-container">AI Trip Planner</span>
-          <h1 className="mt-2 text-3xl font-extrabold md:text-4xl">Your Personalized Trip Is Ready!</h1>
+          <h1 className="mt-2 text-3xl font-bold md:text-4xl">Your Personalized Trip Is Ready!</h1>
           <p className="mt-2 text-sm text-white/80">5 Days exploring {cities.split(',').join(' & ')}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <button type="button" onClick={() => setChatOpen(true)} className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold backdrop-blur">
@@ -72,7 +72,7 @@ export default function Itinerary() {
             ))}
           </div>
 
-          <h2 className="text-xl font-extrabold text-primary-ink">Daily Schedule</h2>
+          <h2 className="text-xl font-bold text-primary-ink">Daily Schedule</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {days.map((item) => (
               <button
@@ -101,7 +101,7 @@ export default function Itinerary() {
               ))}
           </div>
 
-          <h2 className="mt-8 text-xl font-extrabold text-primary-ink">Recommended Places</h2>
+          <h2 className="mt-8 text-xl font-bold text-primary-ink">Recommended Places</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             {[
               { name: 'Grand Egyptian Museum', note: 'Matched to your Museums & Art interest.' },
@@ -118,7 +118,7 @@ export default function Itinerary() {
 
         <aside className="space-y-4">
           <div className="card p-5">
-            <h3 className="text-sm font-extrabold text-primary-ink">Estimated Budget</h3>
+            <h3 className="text-sm font-bold text-primary-ink">Estimated Budget</h3>
             <p className="mt-1 text-xs text-ink-soft">Estimates for {travellers} travelers, not confirmed prices.</p>
             <dl className="mt-3 space-y-2 text-sm">
               {budget.map(([label, value]) => (
@@ -128,14 +128,14 @@ export default function Itinerary() {
                 </div>
               ))}
             </dl>
-            <div className="mt-3 flex justify-between border-t border-muted2 pt-3 text-sm font-extrabold text-primary-ink">
+            <div className="mt-3 flex justify-between border-t border-muted2 pt-3 text-sm font-bold text-primary-ink">
               <span>Estimated Total</span>
               <span>$1,420 ($710 / person)</span>
             </div>
           </div>
 
           <div className="card p-5">
-            <h3 className="text-sm font-extrabold text-primary-ink">Interactive Trip Map</h3>
+            <h3 className="text-sm font-bold text-primary-ink">Interactive Trip Map</h3>
             <div className="mt-3 flex h-32 items-center justify-center rounded-xl bg-muted text-xs text-ink-soft">Map preview</div>
             <p className="mt-2 text-xs text-ink-soft">3 pins across {cities.split(',').join(' and ')}.</p>
           </div>
@@ -146,7 +146,7 @@ export default function Itinerary() {
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center">
           <div className="card w-full max-w-md p-5">
             <div className="flex items-center justify-between">
-              <h3 className="flex items-center gap-2 text-sm font-extrabold text-primary-ink"><span className="msym text-primary">auto_awesome</span> AI Trip Assistant</h3>
+              <h3 className="flex items-center gap-2 text-sm font-bold text-primary-ink"><span className="msym text-primary">auto_awesome</span> AI Trip Assistant</h3>
               <button type="button" onClick={() => setChatOpen(false)} aria-label="Close" className="rounded-full p-1 hover:bg-muted"><span className="msym text-ink-soft">close</span></button>
             </div>
             <div className="mt-3 max-h-64 space-y-2 overflow-y-auto">

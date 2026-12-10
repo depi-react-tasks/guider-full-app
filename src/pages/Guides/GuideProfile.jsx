@@ -20,7 +20,7 @@ export default function GuideProfile() {
       <div className="min-h-screen bg-surface">
         <Navbar />
         <div className="container-page py-24 text-center">
-          <h1 className="text-2xl font-extrabold text-primary-ink">Guide not found</h1>
+          <h1 className="text-2xl font-bold text-primary-ink">Guide not found</h1>
           <Link to="/guides" className="btn-primary mt-6">Back to Tour Guides</Link>
         </div>
         <Footer />
@@ -45,7 +45,7 @@ export default function GuideProfile() {
           <img src={guide.image} alt={guide.name} className="h-24 w-24 rounded-2xl object-cover ring-4 ring-white/20" />
           <div>
             <span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold">{guide.specialization}</span>
-            <h1 className="mt-2 text-3xl font-extrabold md:text-4xl">{guide.name}</h1>
+            <h1 className="mt-2 text-3xl font-bold md:text-4xl">{guide.name}</h1>
             <p className="mt-1 text-sm text-white/80">{guide.city}, Egypt - Languages: {guide.languages.join(', ')}</p>
           </div>
           <div className="ml-auto flex flex-wrap gap-2">
@@ -62,7 +62,7 @@ export default function GuideProfile() {
       <section className="container-page grid gap-8 py-12 lg:grid-cols-[1fr_320px]">
         <div className="space-y-8">
           <div className="card p-5">
-            <h2 className="text-sm font-extrabold text-primary-ink">Guide Overview</h2>
+            <h2 className="text-sm font-bold text-primary-ink">Guide Overview</h2>
             <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-3">
               <div><dt className="text-xs text-ink-soft">Full Name</dt><dd className="font-semibold text-primary-ink">{guide.name}</dd></div>
               <div><dt className="text-xs text-ink-soft">Location</dt><dd className="font-semibold text-primary-ink">{guide.city}, Egypt</dd></div>
@@ -71,13 +71,13 @@ export default function GuideProfile() {
           </div>
 
           <div>
-            <h2 className="text-xl font-extrabold text-primary-ink">About Your Guide</h2>
+            <h2 className="text-xl font-bold text-primary-ink">About Your Guide</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">{guide.about}</p>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2">
             <div>
-              <h3 className="text-base font-extrabold text-primary-ink">Languages Spoken</h3>
+              <h3 className="text-base font-bold text-primary-ink">Languages Spoken</h3>
               <ul className="mt-3 max-w-xs space-y-2 text-sm text-ink-soft">
                 {guide.languageLevels.map((item) => (
                   <li key={item.name} className="flex justify-between"><span>{item.name}</span><span className="font-semibold text-ink">{item.level}</span></li>
@@ -85,7 +85,7 @@ export default function GuideProfile() {
               </ul>
             </div>
             <div>
-              <h3 className="text-base font-extrabold text-primary-ink">Specializations</h3>
+              <h3 className="text-base font-bold text-primary-ink">Specializations</h3>
               <div className="mt-3 flex flex-wrap gap-2">
                 {guide.specializations.map((item) => (
                   <span key={item} className="rounded-full bg-primary-container px-3 py-1 text-xs font-semibold text-primary-ink">{item}</span>
@@ -95,7 +95,7 @@ export default function GuideProfile() {
           </div>
 
           <div>
-            <h2 className="text-xl font-extrabold text-primary-ink">Professional Experience</h2>
+            <h2 className="text-xl font-bold text-primary-ink">Professional Experience</h2>
             <ol className="mt-3 space-y-3">
               {guide.experience.map((item) => (
                 <li key={item.years} className="card p-4">
@@ -110,7 +110,7 @@ export default function GuideProfile() {
           {showContact && (
             <div className="card p-5">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-extrabold text-primary-ink">Contact {first}</h3>
+                <h3 className="text-sm font-bold text-primary-ink">Contact {first}</h3>
                 <button type="button" onClick={() => setShowContact(false)} className="rounded-full p-1 hover:bg-muted" aria-label="Close">
                   <span className="msym text-ink-soft">close</span>
                 </button>
@@ -125,7 +125,7 @@ export default function GuideProfile() {
         </div>
 
         <aside className="card sticky top-24 h-fit p-5">
-          <h3 className="text-sm font-extrabold text-primary-ink">Explore with This Guide</h3>
+          <h3 className="text-sm font-bold text-primary-ink">Explore with This Guide</h3>
           <p className="mt-2 text-sm text-ink-soft">Request a guided experience tailored to your travel plans. Choose your preferred date, duration, and meeting point.</p>
           <button type="button" onClick={() => (loggedIn ? navigate(bookPath) : setPrompt(true))} className="btn-primary mt-4 w-full justify-center">
             Book This Guide

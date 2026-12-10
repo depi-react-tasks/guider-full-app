@@ -16,7 +16,7 @@ export default function About() {
             <p>Local guides are independent. Each profile lists the languages they work in, their specialisations, and the experience behind them, so you can reach out before you book.</p>
           </div>
           <aside className="card h-fit p-5">
-            <h2 className="text-sm font-extrabold text-primary-ink">Start here</h2>
+            <h2 className="text-sm font-bold text-primary-ink">Start here</h2>
             <div className="mt-3 flex flex-col gap-2">
               <Link to="/explore" className="btn-outline justify-center">Explore Destinations</Link>
               <Link to="/trips" className="btn-outline justify-center">Browse Trips</Link>

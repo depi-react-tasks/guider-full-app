@@ -32,7 +32,7 @@ export default function Contact() {
         {sent ? (
           <div className="card p-8 text-center">
             <span className="msym text-[40px] text-primary">check_circle</span>
-            <h2 className="mt-2 text-xl font-extrabold text-primary-ink">Your Message Has Been Sent!</h2>
+            <h2 className="mt-2 text-xl font-bold text-primary-ink">Your Message Has Been Sent!</h2>
             <p className="mt-2 text-sm text-ink-soft">Thank you for contacting Guider. We’ve received your message and our team will get back to you as soon as possible.</p>
             <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
               <Link to="/home" className="btn-primary justify-center">Back to Home</Link>
@@ -42,7 +42,7 @@ export default function Contact() {
         ) : (
           <form onSubmit={submit} className="card space-y-4 p-6">
             <div>
-              <h1 className="text-xl font-extrabold text-primary-ink">Send Us a Message</h1>
+              <h1 className="text-xl font-bold text-primary-ink">Send Us a Message</h1>
               <p className="mt-1 text-sm text-ink-soft">No account required. Fields marked with * are required.</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -68,7 +68,7 @@ export default function Contact() {
 
         <aside className="space-y-4">
           <div className="card p-5">
-            <h2 className="text-sm font-extrabold text-primary-ink">Contact Channels</h2>
+            <h2 className="text-sm font-bold text-primary-ink">Contact Channels</h2>
             <p className="mt-1 text-xs text-ink-soft">Reach our support team directly or connect through our official channels.</p>
             <div className="mt-3 space-y-2 text-sm">
               <p className="flex items-center gap-2"><span className="msym text-primary">mail</span> support@guider.example</p>
@@ -76,7 +76,7 @@ export default function Contact() {
             </div>
           </div>
           <div className="card p-5">
-            <h2 className="text-sm font-extrabold text-primary-ink">Looking for quick answers?</h2>
+            <h2 className="text-sm font-bold text-primary-ink">Looking for quick answers?</h2>
             <p className="mt-1 text-xs text-ink-soft">Browse the FAQ about booking requests, AI trip planning, and tour guides.</p>
             <Link to="/faqs" className="btn-outline mt-3 w-full justify-center">Browse FAQs <span className="msym text-[16px]">arrow_forward</span></Link>
           </div>

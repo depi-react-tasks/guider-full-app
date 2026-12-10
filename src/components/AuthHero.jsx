@@ -1,37 +1,34 @@
-// Photo panel used by the login and sign-up pages.
-// On phones it is a short banner at the top; from md up it fills the left half.
-export default function AuthHero({ city, temperature, mood, tip, tipPlace, tipPrice }) {
+// Left-hand visual panel on the login and sign-up screens, from the Stitch
+// auth screens: navy panel, photo at 40% opacity, the intended-destination
+// badge, the headline, and the "Seamless Redirect" note.
+export default function AuthHero({ badge, title, subtitle, image = 'img/auth-pyramids.jpg' }) {
   return (
-    <div className="relative h-44 overflow-hidden bg-deep md:h-full md:min-h-screen">
-      <img src="img/auth-pyramids.jpg" alt="Egypt travel" className="absolute inset-0 h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-t from-deep/90 via-deep/50 to-deep/20" />
+    <section className="relative flex min-h-[280px] flex-col justify-between overflow-hidden bg-primary p-6 text-white lg:col-span-6 lg:min-h-screen lg:p-10">
+      <img src={image} alt="Felucca sailboats on the Nile at golden hour" className="absolute inset-0 h-full w-full object-cover opacity-40" />
 
-      <div className="absolute inset-0 flex flex-col justify-between p-4 text-white md:p-6">
-        <div className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-card md:h-11 md:w-11">
-            <img src="img/logo-mark.png" alt="Guider logo" className="h-6 w-auto md:h-7" />
+      <div className="relative z-10 flex max-w-md flex-col gap-4 pt-2 lg:pt-4">
+        {badge && (
+          <span className="inline-flex items-center gap-2 self-start rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-primary">
+            <span className="msym text-[18px] text-teal">lock_open</span>
+            <span>{badge}</span>
           </span>
-          <span className="text-lg font-extrabold md:text-xl">Guider</span>
-        </div>
-
-        <div>
-          <span className="rounded-full bg-white/10 px-3 py-1 text-[10px] font-semibold text-primary-container md:text-[11px]">
-            {city} · {temperature} · {mood}
-          </span>
-          <h2 className="mt-2 text-xl font-extrabold leading-tight md:mt-3 md:text-[26px]">
-            Your Next <br /> Adventure Awaits!
-          </h2>
-          <p className="mt-2 hidden max-w-xs text-[13px] text-white/70 md:block">Discover Beyond the Known.</p>
-
-          {/* the tip card only fits on the tall desktop panel */}
-          <div className="mt-4 hidden max-w-sm rounded-2xl bg-white/10 p-3 backdrop-blur md:block">
-            <span className="eyebrow text-primary-container">Guider AI Concierge Tip</span>
-            <p className="mt-1.5 text-[13px] leading-snug text-white/85">
-              {tip} — <span className="font-bold text-white">{tipPrice}</span>
-            </p>
-          </div>
-        </div>
+        )}
+        <h1 className="font-headline text-3xl font-bold leading-tight lg:text-[48px] lg:leading-[56px] lg:tracking-[-0.75px]">
+          {title}
+        </h1>
+        {subtitle && <p className="text-sm leading-6 text-white lg:text-base">{subtitle}</p>}
       </div>
-    </div>
+
+      <div className="relative z-10 mt-6 hidden max-w-md flex-col gap-2 rounded-2xl border border-white/20 bg-primary/90 p-6 lg:flex">
+        <span className="flex items-center gap-2">
+          <span className="msym msym-fill text-[18px] text-gold">verified</span>
+          <span className="text-xs font-semibold text-white">Seamless Redirect</span>
+        </span>
+        <p className="text-xs leading-5 text-white">
+          After signing in, we’ll take you straight back to where you left off — whether you were saving a
+          destination, booking a guide, or planning with AI.
+        </p>
+      </div>
+    </section>
   )
 }

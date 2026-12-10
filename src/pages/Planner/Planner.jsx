@@ -24,6 +24,10 @@ export default function Planner() {
   const toggleInterest = (item) => setPicked((list) => (list.includes(item) ? list.filter((value) => value !== item) : [...list, item]))
 
   const generate = () => {
+    if (!loggedIn) {
+      navigate(`/login?next=${encodeURIComponent('/planner')}`)
+      return
+    }
     if (cities.length === 0) return setError('Pick at least one city.')
     if (!start || !end) return setError('Choose your start and end dates.')
     if (end < start) return setError('End date must be after start date.')
@@ -35,7 +39,7 @@ export default function Planner() {
     <div className="min-h-screen bg-surface">
       <Navbar />
       <PageHero
-        eyebrow="AI Trip Planner"
+        eyebrow="Guider AI Assistant"
         title="Let’s Plan Your Next Adventure"
         subtitle="Tell us what you love, where you want to go, and how you like to travel. Our AI will create a personalized itinerary just for you."
         image="img/hero-siwa.jpg"
@@ -43,20 +47,32 @@ export default function Planner() {
 
       <section className="container-page py-10">
         {!loggedIn && (
-          <div className="card mb-6 flex flex-wrap items-center justify-between gap-3 p-5">
-            <p className="flex items-center gap-2 text-sm font-semibold text-primary-ink">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-outline bg-card p-5">
+            <div className="flex items-start gap-2">
               <span className="msym text-primary">lock</span>
-              Sign in to save your itinerary. You can still try the planner as a guest.
-            </p>
-            <button type="button" onClick={() => navigate(`/login?next=${encodeURIComponent('/planner')}`)} className="btn-outline">
-              Log In & Start Planning
-            </button>
+              <div>
+                <p className="text-sm font-semibold text-ink">Sign in to use AI Trip Planner</p>
+                <p className="text-xs text-ink-soft">
+                  Create a free Guider account or log in to generate and save personalized AI itineraries.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <button type="button" onClick={() => navigate('/')} className="btn-outline">Cancel</button>
+              <button
+                type="button"
+                onClick={() => navigate(`/login?next=${encodeURIComponent('/planner')}`)}
+                className="btn-primary"
+              >
+                Log In &amp; Start Planning
+              </button>
+            </div>
           </div>
         )}
 
         <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-          <div className="card p-6">
-            <h1 className="text-2xl font-extrabold text-primary-ink">Trip Preferences</h1>
+          <div className="card p-6" id="preferences">
+            <h1 className="text-2xl font-bold text-ink">Trip Preferences</h1>
             <p className="mt-1 text-sm text-ink-soft">Complete your preferences below to generate a tailored day-by-day itinerary.</p>
 
             <div className="mt-6">
@@ -138,7 +154,7 @@ export default function Planner() {
           </div>
 
           <aside className="card h-fit p-5">
-            <h3 className="text-sm font-extrabold text-primary-ink">How it works</h3>
+            <h3 className="text-sm font-bold text-primary-ink">How it works</h3>
             <ol className="mt-3 space-y-3 text-sm text-ink-soft">
               <li className="flex gap-2"><span className="msym text-[18px] text-primary">looks_one</span>Pick your cities, dates and interests.</li>
               <li className="flex gap-2"><span className="msym text-[18px] text-primary">looks_two</span>Get a day-by-day itinerary with estimated budget.</li>

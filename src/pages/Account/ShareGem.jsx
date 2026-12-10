@@ -29,13 +29,13 @@ export default function ShareGem() {
       </div>
       <section className="container-page py-8">
         <div className="mx-auto max-w-2xl">
-          <h1 className="text-2xl font-extrabold text-primary-ink">Share a Hidden Gem</h1>
+          <h1 className="text-2xl font-bold text-primary-ink">Share a Hidden Gem</h1>
           <p className="mt-1 text-sm text-ink-soft">Recommend a lesser-known place worth exploring. Submissions are reviewed before publishing.</p>
 
           {sent ? (
             <div className="card mt-6 p-8 text-center">
               <span className="msym text-[40px] text-gold">hourglass_top</span>
-              <h2 className="mt-2 text-xl font-extrabold text-primary-ink">Your Hidden Gem has been submitted successfully!</h2>
+              <h2 className="mt-2 text-xl font-bold text-primary-ink">Your Hidden Gem has been submitted successfully!</h2>
               <p className="mt-2 text-sm text-ink-soft">Thank you for sharing your discovery with the Guider community. Your recommendation is now pending review.</p>
               <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
                 <Link to="/account" className="btn-primary justify-center">View My Contributions</Link>

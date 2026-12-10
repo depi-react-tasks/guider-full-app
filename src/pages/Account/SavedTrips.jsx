@@ -12,7 +12,7 @@ export default function SavedTrips() {
         <Breadcrumbs items={[{ label: 'My Account', to: '/account' }, { label: 'Saved AI Trips' }]} />
       </div>
       <section className="container-page py-8">
-        <h1 className="text-2xl font-extrabold text-primary-ink">Saved AI Trips</h1>
+        <h1 className="text-2xl font-bold text-primary-ink">Saved AI Trips</h1>
         <p className="mt-1 text-sm text-ink-soft">Revisit, edit, or regenerate your personalized AI itineraries.</p>
 
         {savedAiTrips.length === 0 ? (

@@ -19,7 +19,7 @@ export default function DestinationDetails() {
       <div className="min-h-screen bg-surface">
         <Navbar />
         <div className="container-page py-24 text-center">
-          <h1 className="text-2xl font-extrabold text-primary-ink">Destination not found</h1>
+          <h1 className="text-2xl font-bold text-primary-ink">Destination not found</h1>
           <Link to="/explore" className="btn-primary mt-6">Back to Explore</Link>
         </div>
         <Footer />
@@ -47,7 +47,7 @@ export default function DestinationDetails() {
         <div className="absolute inset-0 bg-gradient-to-r from-deep/95 via-deep/70 to-deep/30" />
         <div className="container-page relative py-12 text-white md:py-16">
           <span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold">{place.category}</span>
-          <h1 className="mt-3 text-3xl font-extrabold md:text-4xl">{place.name}</h1>
+          <h1 className="mt-3 text-3xl font-bold md:text-4xl">{place.name}</h1>
           <p className="mt-2 text-sm text-white/80">{place.area} - {place.tagline}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <button type="button" onClick={onSave} className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold backdrop-blur">
@@ -64,11 +64,11 @@ export default function DestinationDetails() {
       <section className="container-page grid gap-8 py-12 lg:grid-cols-[1fr_320px]">
         <div className="space-y-8">
           <div>
-            <h2 className="text-xl font-extrabold text-primary-ink">Overview</h2>
+            <h2 className="text-xl font-bold text-primary-ink">Overview</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">{place.description}</p>
           </div>
           <div>
-            <h2 className="text-xl font-extrabold text-primary-ink">Things to Do</h2>
+            <h2 className="text-xl font-bold text-primary-ink">Things to Do</h2>
             <ul className="mt-3 space-y-2">
               {place.thingsToDo.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-sm text-ink-soft">
@@ -79,7 +79,7 @@ export default function DestinationDetails() {
             </ul>
           </div>
           <div>
-            <h2 className="text-xl font-extrabold text-primary-ink">Nearby Places</h2>
+            <h2 className="text-xl font-bold text-primary-ink">Nearby Places</h2>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {place.nearby.map((item) => (
                 <div key={item.name} className="card p-4">
@@ -92,7 +92,7 @@ export default function DestinationDetails() {
         </div>
 
         <aside className="card h-fit p-5">
-          <h2 className="text-sm font-extrabold text-primary-ink">Visitor Information</h2>
+          <h2 className="text-sm font-bold text-primary-ink">Visitor Information</h2>
           <dl className="mt-4 space-y-4 text-sm">
             <div className="flex gap-2">
               <span className="msym text-primary">schedule</span>

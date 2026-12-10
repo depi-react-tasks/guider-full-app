@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import Navbar from '../../components/Navbar.jsx'
 import Footer from '../../components/Footer.jsx'
 import { DestinationCard } from '../../components/cards.jsx'
@@ -12,7 +12,8 @@ const PAGE_SIZE = 6
 export default function Explore() {
   const navigate = useNavigate()
   const { loggedIn } = useAuth()
-  const [query, setQuery] = useState('')
+  const [params] = useSearchParams()
+  const [query, setQuery] = useState(params.get('q') || '')
   const [city, setCity] = useState('All Cities in Egypt')
   const [category, setCategory] = useState('All Categories')
   const [sort, setSort] = useState('Most Popular')
@@ -108,7 +109,7 @@ export default function Explore() {
         <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
           <aside className="card h-fit p-5">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-extrabold text-primary-ink">Filters</h3>
+              <h3 className="text-sm font-bold text-primary-ink">Filters</h3>
               <button type="button" onClick={clearAll} className="text-xs font-semibold text-primary">
                 Clear All
               </button>

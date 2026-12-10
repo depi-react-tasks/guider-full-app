@@ -29,7 +29,7 @@ export default function Dashboard() {
         <div className="grid gap-6 lg:grid-cols-[240px_1fr]">
           <aside className="card h-fit p-4">
             <div className="flex items-center gap-3 border-b border-muted2 pb-4">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-container text-sm font-extrabold text-primary-ink">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-container text-sm font-bold text-primary-ink">
                 {(user?.name || 'Nadia El-Masry').split(' ').map((part) => part[0]).slice(0, 2).join('')}
               </span>
               <div className="min-w-0">
@@ -59,7 +59,7 @@ export default function Dashboard() {
 
           <div className="space-y-6">
             <div>
-              <h1 className="text-2xl font-extrabold text-primary-ink">Welcome Back, {(user?.name || 'Nadia').split(' ')[0]}</h1>
+              <h1 className="text-2xl font-bold text-primary-ink">Welcome Back, {(user?.name || 'Nadia').split(' ')[0]}</h1>
               <p className="mt-1 text-sm text-ink-soft">Manage your trips, saved destinations, booking requests, and contributions all in one place.</p>
             </div>
 
@@ -72,14 +72,14 @@ export default function Dashboard() {
               ].map((stat) => (
                 <Link key={stat.label} to={stat.to} className="card p-4 hover:shadow-hover">
                   <span className="msym text-primary">{stat.icon}</span>
-                  <p className="mt-2 text-2xl font-extrabold text-primary-ink">{stat.value}</p>
+                  <p className="mt-2 text-2xl font-bold text-primary-ink">{stat.value}</p>
                   <p className="text-xs text-ink-soft">{stat.label}</p>
                 </Link>
               ))}
             </div>
 
             <div className="card p-5">
-              <h2 className="text-sm font-extrabold text-primary-ink">Recent Activity</h2>
+              <h2 className="text-sm font-bold text-primary-ink">Recent Activity</h2>
               <ul className="mt-3 space-y-3 text-sm">
                 <li className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-ink-soft">Pending review - Guide Booking Request: Karim Mansour (Dec 26, 2026)</span>
@@ -94,7 +94,7 @@ export default function Dashboard() {
 
             <div className="card p-5">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-extrabold text-primary-ink">My Trips</h2>
+                <h2 className="text-sm font-bold text-primary-ink">My Trips</h2>
                 <Link to="/account/trips" className="text-xs font-bold text-primary">Saved AI Trips ({savedAiTrips.length})</Link>
               </div>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -113,7 +113,7 @@ export default function Dashboard() {
             </div>
 
             <div className="card p-5">
-              <h2 className="text-sm font-extrabold text-primary-ink">Wishlist</h2>
+              <h2 className="text-sm font-bold text-primary-ink">Wishlist</h2>
               <ul className="mt-3 divide-y divide-muted2">
                 {wishlist.map((item) => (
                   <li key={item.title} className="flex items-center gap-3 py-3">
@@ -132,7 +132,7 @@ export default function Dashboard() {
 
             <div className="card p-5">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-extrabold text-primary-ink">My Contributions</h2>
+                <h2 className="text-sm font-bold text-primary-ink">My Contributions</h2>
                 <Link to="/account/share-gem" className="btn-outline px-3 py-1.5 text-xs"><span className="msym text-[16px]">add_location_alt</span> Share a Hidden Gem</Link>
               </div>
               <ul className="mt-3 space-y-3">

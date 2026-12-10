@@ -54,7 +54,7 @@ export default function Faqs() {
             ) : (
               results.map((section) => (
                 <div key={section.id}>
-                  <h2 className="text-sm font-extrabold text-primary-ink">{section.label}</h2>
+                  <h2 className="text-sm font-bold text-primary-ink">{section.label}</h2>
                   <div className="mt-2 divide-y divide-muted2 overflow-hidden rounded-2xl border border-muted2 bg-card">
                     {section.items.map((item) => {
                       const key = `${section.id}-${item.q}`
@@ -76,7 +76,7 @@ export default function Faqs() {
           </div>
 
           <div className="mt-8 rounded-2xl bg-muted p-6 text-center">
-            <h2 className="text-base font-extrabold text-primary-ink">Still need help?</h2>
+            <h2 className="text-base font-bold text-primary-ink">Still need help?</h2>
             <p className="mt-1 text-sm text-ink-soft">Our support team is ready to assist with any question.</p>
             <Link to="/contact" className="btn-primary mt-4">Contact Us</Link>
           </div>

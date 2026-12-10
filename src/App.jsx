@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Home from './pages/Home/Home.jsx'
 import Explore from './pages/Explore/Explore.jsx'
 import DestinationDetails from './pages/Explore/DestinationDetails.jsx'
@@ -20,17 +20,29 @@ import About from './pages/About/About.jsx'
 import Login from './pages/auth/Login.jsx'
 import Signup from './pages/auth/Signup.jsx'
 import ForgotPassword from './pages/auth/ForgotPassword.jsx'
+import { useAuth } from './lib/auth.jsx'
 
-// Every screen from the new Stitch project has a route here.
-// The app opens on login, as agreed for the team project.
+// Guests browse everything: the home page is the entry point, not the login
+// screen (Guider — Auth Redirect & Navigation States). Only the account pages
+// are gated, and they come back to themselves after sign-in.
+function RequireAuth({ children }) {
+  const { loggedIn } = useAuth()
+  const location = useLocation()
+  if (!loggedIn) {
+    const next = `${location.pathname}${location.search}`
+    return <Navigate to={`/login?next=${encodeURIComponent(next)}`} replace />
+  }
+  return children
+}
+
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<Login />} />
+      <Route path="/" element={<Home />} />
+      <Route path="/home" element={<Home />} />
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
-      <Route path="/home" element={<Home />} />
       <Route path="/explore" element={<Explore />} />
       <Route path="/explore/:slug" element={<DestinationDetails />} />
       <Route path="/trips" element={<Trips />} />
@@ -41,14 +53,14 @@ export default function App() {
       <Route path="/guides/:slug/book" element={<GuideBooking />} />
       <Route path="/planner" element={<Planner />} />
       <Route path="/planner/itinerary" element={<Itinerary />} />
-      <Route path="/account" element={<Dashboard />} />
-      <Route path="/account/trips" element={<SavedTrips />} />
-      <Route path="/account/bookings" element={<Bookings />} />
-      <Route path="/account/share-gem" element={<ShareGem />} />
+      <Route path="/account" element={<RequireAuth><Dashboard /></RequireAuth>} />
+      <Route path="/account/trips" element={<RequireAuth><SavedTrips /></RequireAuth>} />
+      <Route path="/account/bookings" element={<RequireAuth><Bookings /></RequireAuth>} />
+      <Route path="/account/share-gem" element={<RequireAuth><ShareGem /></RequireAuth>} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/faqs" element={<Faqs />} />
       <Route path="/about" element={<About />} />
-      <Route path="*" element={<Navigate to="/home" replace />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }

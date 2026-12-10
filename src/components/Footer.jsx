@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { BUILD } from '../lib/version.js'
 
 const columns = [
   {
@@ -12,7 +11,7 @@ const columns = [
     ],
   },
   {
-    title: 'Explore',
+    title: 'Explore Categories',
     links: [
       { label: 'Historical Sites', to: '/explore' },
       { label: 'Museums & Culture', to: '/explore' },
@@ -31,48 +30,37 @@ const columns = [
   },
 ]
 
+// Footer from the Stitch screens: navy block, Guider wordmark, three link columns.
 export default function Footer() {
   return (
-    <footer className="mt-20 bg-footer text-white">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-4">
-        <div>
-          <div className="flex items-center gap-2">
-            {/* the mark is the same logo as the navbar; the white lockup file is
-                footer-coloured, so it disappears on the footer background */}
-            <img src="img/logo-mark.png" alt="Guider logo" className="h-9 w-auto" />
-            <span className="text-xl font-extrabold tracking-tight text-white">Guider</span>
-          </div>
-          <p className="mt-4 text-sm leading-relaxed text-white/70">
+    <footer className="mt-16 bg-footer text-white">
+      <div className="container-page grid gap-8 py-12 md:grid-cols-4">
+        <div className="flex flex-col gap-2">
+          <span className="flex items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-white">
+              <span className="msym text-[22px]">explore</span>
+            </span>
+            <span className="font-headline text-xl font-semibold text-white">Guider</span>
+          </span>
+          <p className="text-sm leading-relaxed text-white/80">
             Discover Egypt’s iconic landmarks, hidden gems, curated trips, and local tour guides.
           </p>
-          <div className="mt-5 flex items-center gap-3 text-white/60">
-            <span className="msym">photo_camera</span>
-            <span className="msym">public</span>
-            <span className="msym">mail</span>
-          </div>
         </div>
 
         {columns.map((col) => (
-          <div key={col.title}>
-            <h4 className="eyebrow text-primary-container">{col.title}</h4>
-            <ul className="mt-4 space-y-2 text-sm text-white/70">
-              {col.links.map((item) => (
-                <li key={item.label}>
-                  <Link to={item.to} className="hover:text-white">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <div key={col.title} className="flex flex-col gap-2">
+            <span className="text-sm font-semibold text-white">{col.title}</span>
+            {col.links.map((item) => (
+              <Link key={item.label} to={item.to} className="text-sm text-white/80 hover:underline">
+                {item.label}
+              </Link>
+            ))}
           </div>
         ))}
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="container-page flex flex-col gap-2 py-5 text-xs text-white/50 md:flex-row md:items-center md:justify-between">
-          <p>© 2026 Guider. All rights reserved. Booking Request Platform</p>
-          <span className="text-white/35">Build {BUILD}</span>
-        </div>
+      <div className="border-t border-white/15">
+        <div className="container-page py-4 text-xs text-white/60">© 2026 Guider. All rights reserved.</div>
       </div>
     </footer>
   )

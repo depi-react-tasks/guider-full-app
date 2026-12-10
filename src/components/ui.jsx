@@ -4,18 +4,19 @@ import { Link } from 'react-router-dom'
 
 export function PageHero({ eyebrow, title, subtitle, image, children }) {
   return (
-    <section className="relative overflow-hidden bg-deep">
-      {image && (
-        <>
-          <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-45" />
-          <div className="absolute inset-0 bg-gradient-to-r from-deep/90 via-deep/70 to-deep/40" />
-        </>
-      )}
-      <div className="container-page relative py-14 text-white md:py-20">
-        {eyebrow && <span className="eyebrow text-primary-container">{eyebrow}</span>}
-        <h1 className="mt-2 max-w-3xl text-3xl font-extrabold leading-tight md:text-5xl">{title}</h1>
-        {subtitle && <p className="mt-3 max-w-2xl text-sm text-white/80 md:text-base">{subtitle}</p>}
-        {children && <div className="mt-6">{children}</div>}
+    <section className="relative overflow-hidden bg-primary text-white">
+      {image && <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />}
+      <div className="container-page relative z-10 flex flex-col gap-3 py-12 md:py-16">
+        {eyebrow && (
+          <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-gold px-3 py-1 text-xs font-semibold text-on-gold">
+            {eyebrow}
+          </span>
+        )}
+        <h1 className="max-w-3xl font-headline text-[32px] font-bold leading-[38px] tracking-[-0.5px] md:text-[48px] md:leading-[56px] md:tracking-[-0.75px]">
+          {title}
+        </h1>
+        {subtitle && <p className="max-w-2xl text-sm leading-6 text-white md:text-base">{subtitle}</p>}
+        {children && <div className="mt-3">{children}</div>}
       </div>
     </section>
   )
@@ -26,7 +27,7 @@ export function SectionHead({ eyebrow, title, subtitle, action }) {
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
         {eyebrow && <span className="eyebrow text-teal">{eyebrow}</span>}
-        <h2 className="mt-1 text-2xl font-extrabold text-primary-ink md:text-3xl">{title}</h2>
+        <h2 className="mt-1 text-2xl font-bold text-ink md:text-3xl">{title}</h2>
         {subtitle && <p className="mt-1 max-w-2xl text-sm text-ink-soft">{subtitle}</p>}
       </div>
       {action}
@@ -137,7 +138,7 @@ export function SignInPrompt({ open, title, text, cta = 'Log In & Continue', onC
             <span className="msym text-ink-soft">close</span>
           </button>
         </div>
-        <h3 className="mt-3 text-xl font-extrabold text-primary-ink">{title}</h3>
+        <h3 className="mt-3 text-xl font-bold text-primary-ink">{title}</h3>
         <p className="mt-2 text-sm text-ink-soft">{text}</p>
         <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-end">
           <button type="button" onClick={onClose} className="btn-outline justify-center">

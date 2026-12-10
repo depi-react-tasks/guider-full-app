@@ -26,14 +26,14 @@ export default function ForgotPassword() {
         {sent ? (
           <div className="card p-8 text-center">
             <span className="msym text-[36px] text-primary">mark_email_read</span>
-            <h1 className="mt-2 text-xl font-extrabold text-primary-ink">Check Your Email</h1>
+            <h1 className="mt-2 text-xl font-bold text-primary-ink">Check Your Email</h1>
             <p className="mt-2 text-sm text-ink-soft">If the account is eligible for password recovery, you’ll receive instructions to reset your password.</p>
             <Link to="/login" className="btn-primary mt-6 w-full justify-center">Back to Login</Link>
           </div>
         ) : (
           <form onSubmit={submit} className="card space-y-4 p-8">
             <span className="msym text-[36px] text-primary">lock_reset</span>
-            <h1 className="text-xl font-extrabold text-primary-ink">Forgot Your Password?</h1>
+            <h1 className="text-xl font-bold text-primary-ink">Forgot Your Password?</h1>
             <p className="text-sm text-ink-soft">Don’t worry. Enter your email address and we’ll help you reset it.</p>
             <Field label="Email Address" required error={error}>
               <input value={email} onChange={(event) => setEmail(event.target.value)} className="input py-2" placeholder="you@example.com" />

@@ -2,67 +2,103 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ------------------------------------------------------------------
+   Guider design tokens — taken from the new Stitch project
+   (project 15015084219580737454) tailwind.config: navy primary,
+   teal secondary, sand accent, warm off-white surface, Plus Jakarta
+   Sans for display/headline, Inter for body and labels.
+   ------------------------------------------------------------------ */
 :root {
-  --background: #FBF9F6;
+  --background: #FAF8F5;
   --foreground: #1B1C1A;
   color-scheme: light;
 
-  --brand-primary: #006B5A;
-  --brand-primary-ink: #002425;
-  --brand-primary-container: #86F3D8;
-  --brand-secondary: #14967F;
-  --brand-deep: #0B3B3C;
-  --brand-footer: #0B4044;
-  --brand-gold: #F4B446;
-  --brand-surface: #FBF9F6;
+  --brand-primary: #13293D;
+  --brand-primary-ink: #101E2E;
+  --brand-primary-container: #E8F1FF;
+  --brand-on-primary-container: #051D30;
+  --brand-secondary: #1F6777;
+  --brand-secondary-container: #D8F6FF;
+  --brand-on-secondary-container: #003640;
+  --brand-deep: #13293D;
+  --brand-footer: #13293D;
+  --brand-gold: #C89B54;
+  --brand-on-gold: #1D1000;
+  --brand-gold-container: #FFEEDB;
+  --brand-on-gold-container: #432C00;
+  --brand-success: #1E7E4E;
+  --brand-success-container: #D9F5E6;
+  --brand-on-success-container: #0B4628;
+  --brand-pending: #B45309;
+  --brand-pending-container: #FEF3C7;
+  --brand-on-pending-container: #78350F;
+  --brand-surface: #FAF8F5;
   --brand-card: #FFFFFF;
-  --brand-muted: #F5F3F0;
-  --brand-muted2: #EFEEEB;
+  --brand-muted: #F2F0ED;
+  --brand-muted2: #EAE8E5;
   --brand-ink: #1B1C1A;
-  --brand-ink-soft: #404848;
-  --brand-ink-muted: #7AA5A6;
-  --brand-outline: #C0C8C8;
+  --brand-ink-soft: #5B5F64;
+  --brand-ink-muted: #74777D;
+  --brand-outline: #D8D6D2;
   --brand-danger: #BA1A1A;
+  --brand-error-container: #FFDAD6;
+  --brand-on-error-container: #93000A;
 
   --icon-stroke: 2;
   --icon-stroke-strong: 2.25;
 
-  --shadow-brand: 0 4px 6px -1px rgba(0, 107, 90, 0.2);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-brand: 0 1px 2px rgba(19, 41, 61, 0.08);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-hover: 0 4px 10px -2px rgba(19, 41, 61, 0.12);
 
   --radius: 0.75rem;
   --card: #FFFFFF;
   --card-foreground: #1B1C1A;
   --popover: #FFFFFF;
   --popover-foreground: #1B1C1A;
-  --primary: #006B5A;
+  --primary: #13293D;
   --primary-foreground: #FFFFFF;
-  --secondary: #F5F3F0;
+  --secondary: #F2F0ED;
   --secondary-foreground: #1B1C1A;
-  --muted: #F5F3F0;
-  --muted-foreground: #7AA5A6;
-  --accent: #86F3D8;
-  --accent-foreground: #002425;
+  --muted: #F2F0ED;
+  --muted-foreground: #74777D;
+  --accent: #C89B54;
+  --accent-foreground: #1D1000;
   --destructive: #BA1A1A;
-  --border: #EFEEEB;
-  --input: #C0C8C8;
-  --ring: #006B5A;
+  --border: #EAE8E5;
+  --input: #D8D6D2;
+  --ring: #13293D;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-headline: var(--font-jakarta), system-ui, sans-serif;
   --font-script: var(--font-caveat), cursive;
 
   --color-primary-ink: var(--brand-primary-ink);
   --color-primary-container: var(--brand-primary-container);
+  --color-on-primary-container: var(--brand-on-primary-container);
   --color-teal: var(--brand-secondary);
+  --color-secondary-container: var(--brand-secondary-container);
+  --color-on-secondary-container: var(--brand-on-secondary-container);
   --color-deep: var(--brand-deep);
   --color-footer: var(--brand-footer);
   --color-gold: var(--brand-gold);
+  --color-on-gold: var(--brand-on-gold);
+  --color-gold-container: var(--brand-gold-container);
+  --color-on-gold-container: var(--brand-on-gold-container);
+  --color-success: var(--brand-success);
+  --color-success-container: var(--brand-success-container);
+  --color-on-success-container: var(--brand-on-success-container);
+  --color-pending: var(--brand-pending);
+  --color-pending-container: var(--brand-pending-container);
+  --color-on-pending-container: var(--brand-on-pending-container);
+  --color-error-container: var(--brand-error-container);
+  --color-on-error-container: var(--brand-on-error-container);
   --color-surface: var(--brand-surface);
+  --color-surface-low: var(--brand-muted);
   --color-muted2: var(--brand-muted2);
   --color-ink: var(--brand-ink);
   --color-ink-soft: var(--brand-ink-soft);
@@ -86,19 +122,28 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+  --radius-4xl: 30px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings and anything marked as headline use Plus Jakarta Sans, as the
+   Stitch design does (display / headline / title tokens). */
+h1, h2, h3, h4, h5, h6,
+.font-headline {
+  font-family: var(--font-headline);
+  letter-spacing: -0.01em;
 }
 
 @layer utilities {
@@ -124,13 +169,13 @@ body {
 }
 
 /* ------------------------------------------------------------------
-   Fonts behind the --font-sans / --font-script tokens above.
-   The team app sets --font-jakarta and --font-caveat from next/font;
-   this copy loads the same two families from Google Fonts in index.html.
-   If you paste this file into the team app, drop these two lines.
+   Fonts behind the --font-sans / --font-headline tokens above.
+   Loaded from Google Fonts in index.html: Plus Jakarta Sans (headlines),
+   Inter (body and labels) and Material Symbols (icons).
    ------------------------------------------------------------------ */
 :root {
   --font-jakarta: 'Plus Jakarta Sans';
+  --font-inter: 'Inter';
   --font-caveat: 'Caveat';
 }
 
@@ -149,27 +194,35 @@ body {
 /* Shared pieces reused across the pages */
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-7xl px-6;
+    @apply mx-auto w-full max-w-7xl px-5 md:px-10 lg:px-16;
   }
   .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-ink;
-    box-shadow: var(--shadow-brand);
+    @apply inline-flex items-center gap-2 bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary-ink;
+    border-radius: 8px;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 bg-teal px-5 py-3 text-sm font-semibold text-white transition hover:bg-deep;
+    border-radius: 8px;
   }
   .btn-outline {
-    @apply inline-flex items-center gap-2 rounded-full border border-outline bg-card px-4 py-2 text-sm font-semibold text-primary-ink transition hover:border-primary hover:text-primary;
+    @apply inline-flex items-center gap-2 border border-outline bg-card px-4 py-2 text-sm font-semibold text-primary transition hover:bg-surface-low;
+    border-radius: 8px;
   }
   .btn-soft {
-    @apply inline-flex items-center gap-2 rounded-lg bg-muted px-4 py-2 text-sm font-bold text-ink transition hover:bg-muted2;
+    @apply inline-flex items-center gap-2 bg-muted px-4 py-2 text-sm font-semibold text-ink transition hover:bg-muted2;
+    border-radius: 8px;
   }
   .card {
-    @apply rounded-xl border border-muted2 bg-card;
+    @apply border border-outline bg-card;
+    border-radius: 16px;
     box-shadow: var(--shadow-card);
   }
   .input {
-    @apply w-full rounded-lg border border-outline bg-card px-4 py-3 text-base text-ink outline-none transition placeholder:text-ink-muted focus:border-primary;
+    @apply w-full border border-outline bg-card px-4 py-3 text-base text-ink outline-none transition placeholder:text-ink-muted focus:border-primary;
+    border-radius: 8px;
   }
   .eyebrow {
-    @apply text-[11px] font-bold uppercase tracking-[0.12em];
+    @apply text-xs font-semibold tracking-[0.02em];
   }
 
   /* Material Symbols icon helper */

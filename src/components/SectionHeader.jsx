@@ -5,7 +5,7 @@ export default function SectionHeader({ icon, title, subtitle, to = '/' }) {
   return (
     <div className="mb-6 flex items-end justify-between gap-4">
       <div>
-        <h2 className="flex items-center gap-2 text-2xl font-extrabold text-primary-ink">
+        <h2 className="flex items-center gap-2 text-2xl font-bold text-primary-ink">
           <span className="msym text-primary">{icon}</span>
           {title}
         </h2>

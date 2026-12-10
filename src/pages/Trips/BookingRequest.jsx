@@ -31,7 +31,7 @@ export default function BookingRequest() {
       <div className="min-h-screen bg-surface">
         <Navbar />
         <div className="container-page py-24 text-center">
-          <h1 className="text-2xl font-extrabold text-primary-ink">Trip not found</h1>
+          <h1 className="text-2xl font-bold text-primary-ink">Trip not found</h1>
           <Link to="/trips" className="btn-primary mt-6">Back to Trips</Link>
         </div>
         <Footer />
@@ -46,7 +46,7 @@ export default function BookingRequest() {
         <div className="container-page py-20">
           <div className="card mx-auto max-w-lg p-8 text-center">
             <span className="msym text-[32px] text-primary">lock</span>
-            <h1 className="mt-2 text-xl font-extrabold text-primary-ink">Sign in to request this booking</h1>
+            <h1 className="mt-2 text-xl font-bold text-primary-ink">Sign in to request this booking</h1>
             <p className="mt-2 text-sm text-ink-soft">You will return directly to {trip.name} to complete your request.</p>
             <button
               type="button"
@@ -93,10 +93,10 @@ export default function BookingRequest() {
         {step === 1 && (
           <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_320px]">
             <div className="card p-6">
-              <h1 className="text-2xl font-extrabold text-primary-ink">Request Your Trip Booking</h1>
+              <h1 className="text-2xl font-bold text-primary-ink">Request Your Trip Booking</h1>
               <p className="mt-1 text-sm text-ink-soft">Complete your trip preferences and contact details. No payment is required now.</p>
 
-              <h2 className="mt-6 text-sm font-extrabold text-primary-ink">Trip Information</h2>
+              <h2 className="mt-6 text-sm font-bold text-primary-ink">Trip Information</h2>
               <div className="mt-3 grid gap-4 sm:grid-cols-2">
                 <Field label="Preferred Date" required error={errors.date}>
                   <input type="date" value={form.date} onChange={set('date')} className="input py-2" />
@@ -106,7 +106,7 @@ export default function BookingRequest() {
                 </Field>
               </div>
 
-              <h2 className="mt-6 text-sm font-extrabold text-primary-ink">Contact Details</h2>
+              <h2 className="mt-6 text-sm font-bold text-primary-ink">Contact Details</h2>
               <div className="mt-3 grid gap-4 sm:grid-cols-2">
                 <Field label="Full Name" required error={errors.name}>
                   <input value={form.name} onChange={set('name')} className="input py-2" placeholder="Your full name" />
@@ -139,7 +139,7 @@ export default function BookingRequest() {
               <div className="p-5">
                 <p className="text-xs text-ink-soft">{trip.destination} - {trip.durationLong}</p>
                 <h3 className="mt-1 text-sm font-bold text-primary-ink">{trip.name}</h3>
-                <p className="mt-3 text-lg font-extrabold text-primary">${trip.price} <span className="text-xs font-semibold text-ink-soft">per traveler</span></p>
+                <p className="mt-3 text-lg font-bold text-primary">${trip.price} <span className="text-xs font-semibold text-ink-soft">per traveler</span></p>
               </div>
             </aside>
           </div>
@@ -148,7 +148,7 @@ export default function BookingRequest() {
         {step === 2 && (
           <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_320px]">
             <div className="card p-6">
-              <h1 className="text-2xl font-extrabold text-primary-ink">Review Your Booking Request</h1>
+              <h1 className="text-2xl font-bold text-primary-ink">Review Your Booking Request</h1>
               <p className="mt-1 text-sm text-ink-soft">Please review your trip and contact details before submitting your request.</p>
 
               <dl className="mt-6 divide-y divide-muted2 text-sm">
@@ -191,7 +191,7 @@ export default function BookingRequest() {
           <div className="mx-auto mt-6 max-w-2xl">
             <div className="card p-8 text-center">
               <span className="msym text-[40px] text-gold">hourglass_top</span>
-              <h1 className="mt-2 text-2xl font-extrabold text-primary-ink">Your Booking Request Has Been Submitted!</h1>
+              <h1 className="mt-2 text-2xl font-bold text-primary-ink">Your Booking Request Has Been Submitted!</h1>
               <p className="mt-2 text-sm text-ink-soft">Thank you! We’ve received your request. You’ll be notified once its status is updated.</p>
               <div className="mt-6 rounded-2xl bg-muted p-5 text-left">
                 <dl className="space-y-3 text-sm">
