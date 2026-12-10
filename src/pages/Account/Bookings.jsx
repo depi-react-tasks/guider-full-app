@@ -8,6 +8,17 @@ import { getBookingRequests, formatRequestDate } from '../../lib/demoStore.js'
 
 const tabs = ['pending', 'accepted', 'rejected']
 
+const metaLine = (item) =>
+  item.meta ||
+  [
+    item.destination || item.city,
+    item.date ? `Preferred Date: ${formatRequestDate(item.date)}` : '',
+    item.duration,
+    item.travellers ? `${item.travellers} Travelers` : '',
+  ]
+    .filter(Boolean)
+    .join(' - ')
+
 const fallbackNote = {
   pending: 'Your request is waiting for review.',
   accepted: 'Your booking request has been accepted.',
@@ -90,7 +101,7 @@ export default function Bookings() {
                   <StatusBadge status={item.status} />
                 </div>
                 <h2 className="mt-2 text-base font-bold text-primary-ink">{item.title}</h2>
-                <p className="mt-1 text-xs text-ink-soft">{item.meta}</p>
+                <p className="mt-1 text-xs text-ink-soft">{metaLine(item)}</p>
                 <p className="mt-2 text-sm text-ink-soft">{item.note || fallbackNote[item.status]}</p>
 
                 {openRef === item.ref && (
