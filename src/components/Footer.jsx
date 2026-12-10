@@ -37,7 +37,7 @@ export default function Footer() {
       <div className="container-page grid gap-8 py-12 md:grid-cols-4">
         <div className="flex flex-col gap-2">
           <span className="flex items-center gap-2.5">
-            <img src="img/logo-mark.png" alt="Guider logo" className="h-9 w-auto rounded-lg bg-white/95 p-0.5" />
+            <img src="img/logo-mark.png" alt="Guider logo" className="h-9 w-auto" />
             <span className="font-headline text-xl font-semibold text-white">Guider</span>
           </span>
           <p className="text-sm leading-relaxed text-white/80">
